@@ -53,181 +53,6 @@
             flex-direction: column;
         }
 
-        /* ============================================
-           PAGE LOCK SYSTEM
-           ============================================ */
-        body.locked {
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        /* Konten utama diburamkan saat terkunci */
-        body.locked .page-content {
-            filter: blur(14px);
-            pointer-events: none;
-            user-select: none;
-            transition: filter 0.4s ease;
-        }
-
-        .page-content {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            transition: filter 0.4s ease;
-        }
-
-        /* Overlay kunci */
-        .lock-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(10, 20, 50, 0.55);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            opacity: 1;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-        }
-
-        .lock-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .lock-box {
-            background: rgba(20, 40, 100, 0.85);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 40px 32px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 77, 166, 0.15);
-            backdrop-filter: var(--acrylic-blur);
-            -webkit-backdrop-filter: var(--acrylic-blur);
-            animation: lockPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        @keyframes lockPop {
-            from { opacity: 0; transform: scale(0.92) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .lock-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(255, 77, 166, 0.15);
-            border: 1px solid var(--card-border);
-            color: var(--pink-accent);
-        }
-
-        .lock-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-        }
-
-        .lock-subtitle {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            opacity: 0.85;
-        }
-
-        .lock-input {
-            width: 100%;
-            padding: 14px 18px;
-            background: rgba(10, 30, 80, 0.6);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--text-primary);
-            font-family: var(--font-stack);
-            font-size: 1.3rem;
-            text-align: center;
-            letter-spacing: 8px;
-            transition: all 0.3s ease;
-            margin-bottom: 14px;
-        }
-
-        .lock-input::placeholder {
-            color: var(--text-secondary);
-            opacity: 0.4;
-            letter-spacing: 2px;
-            font-size: 1rem;
-        }
-
-        .lock-input:focus {
-            outline: none;
-            border-color: var(--accent-default);
-            box-shadow: 0 0 15px rgba(255, 77, 166, 0.4);
-            background: rgba(10, 30, 80, 0.8);
-        }
-
-        .lock-input.error {
-            border-color: #ff4d4d;
-            animation: shake 0.4s ease;
-            box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
-        }
-
-        .lock-btn {
-            width: 100%;
-            padding: 13px;
-            background: var(--accent-default);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-family: var(--font-stack);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 0 20px rgba(255, 77, 166, 0.3);
-        }
-
-        .lock-btn:hover {
-            background: var(--accent-hover);
-            box-shadow: 0 0 30px rgba(255, 77, 166, 0.6);
-            transform: translateY(-1px);
-        }
-
-        .lock-btn:active {
-            transform: translateY(0);
-        }
-
-        .lock-error-msg {
-            color: #ff8080;
-            font-size: 0.85rem;
-            margin-top: 12px;
-            min-height: 20px;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .lock-error-msg.show {
-            opacity: 1;
-        }
-
-        /* Konten asli disembunyikan dari akses saat terkunci */
-        body.locked .page-content * {
-            pointer-events: none !important;
-        }
-
         /* --- TOP BAR --- */
         .top-bar {
             padding: 24px 32px 0;
@@ -519,150 +344,57 @@
             .container { padding: 0 16px; }
             .article-card { padding: 20px; }
             .search-wrapper { margin-bottom: 20px; padding: 0 24px; }
-            .lock-box { padding: 32px 24px; }
         }
     </style>
 </head>
-<body class="locked">
+<body>
 
-    <!-- ============ LOCK OVERLAY ============ -->
-    <div class="lock-overlay" id="lockOverlay">
-        <div class="lock-box">
-            <div class="lock-icon">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-            </div>
-            <h2 class="lock-title">Halaman Terkunci</h2>
-            <p class="lock-subtitle">Masukkan kode akses untuk melanjutkan</p>
-            <input 
-                type="password" 
-                id="lockInput" 
-                class="lock-input" 
-                placeholder="• • • •" 
-                maxlength="4" 
-                inputmode="numeric"
-                autocomplete="off"
-            >
-            <button class="lock-btn" id="lockBtn" onclick="tryUnlock()">Buka Halaman</button>
-            <p class="lock-error-msg" id="lockError">Kode akses salah. Coba lagi.</p>
-        </div>
-    </div>
-
-    <!-- ============ PAGE CONTENT ============ -->
-    <div class="page-content" id="pageContent">
-
-        <div class="top-bar">
-            <a href="https://imnxx.vercel.app" class="btn-back">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6.21967 12.0303L2.46967 8.28033C2.17678 7.98744 2.17678 7.51256 2.46967 7.21967L6.21967 3.46967C6.51256 3.17678 6.98744 3.17678 7.28033 3.46967C7.57322 3.76256 7.57322 4.23744 7.28033 4.53033L4.81066 7H13.5C13.9142 7 14.25 7.33579 14.25 7.75C14.25 8.16421 13.9142 8.5 13.5 8.5H4.81066L7.28033 10.9697C7.57322 11.2626 7.57322 11.7374 7.28033 12.0303C6.98744 12.3232 6.51256 12.3232 6.21967 12.0303Z"/>
-                </svg>
-                Kembali ke Dashboard
-            </a>
-        </div>
-
-        <header>
-            <img src="logo.png" alt="NvZE Logo" class="site-logo">
-            <p class="subtitle">Jurnal Ekonomi, Teknologi, Humaniora & Artikel Bebas</p>
-        </header>
-
-        <div class="search-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="Cari judul, topik, atau kata kunci...">
-            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    <div class="top-bar">
+        <a href="https://imnxx.vercel.app" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6.21967 12.0303L2.46967 8.28033C2.17678 7.98744 2.17678 7.51256 2.46967 7.21967L6.21967 3.46967C6.51256 3.17678 6.98744 3.17678 7.28033 3.46967C7.57322 3.76256 7.57322 4.23744 7.28033 4.53033L4.81066 7H13.5C13.9142 7 14.25 7.33579 14.25 7.75C14.25 8.16421 13.9142 8.5 13.5 8.5H4.81066L7.28033 10.9697C7.57322 11.2626 7.57322 11.7374 7.28033 12.0303C6.98744 12.3232 6.51256 12.3232 6.21967 12.0303Z"/>
             </svg>
-        </div>
-
-        <nav class="sticky-nav">
-            <div class="nav-container">
-                <button class="filter-btn active" onclick="setCategory('all', this)">Indeks</button>
-                <button class="filter-btn" onclick="setCategory('ekonomi', this)">Ekonomi</button>
-                <button class="filter-btn" onclick="setCategory('teknologi', this)">Teknologi</button>
-                <button class="filter-btn" onclick="setCategory('humaniora', this)">Humaniora</button>
-                <button class="filter-btn" onclick="setCategory('bebas', this)">Bebas</button>
-            </div>
-        </nav>
-
-        <div class="container">
-            <div id="posts-container"></div>
-            <div class="load-more-container">
-                <button id="loadMoreBtn" class="btn-load" onclick="loadMore()">Muat Lebih Banyak</button>
-            </div>
-        </div>
-
-        <footer>
-            &copy;2025 nvze dashboard system
-        </footer>
-
+            Kembali ke Dashboard
+        </a>
     </div>
+
+    <header>
+        <img src="logo.png" alt="NvZE Logo" class="site-logo">
+        <p class="subtitle">Jurnal Ekonomi, Teknologi, Humaniora & Artikel Bebas</p>
+    </header>
+
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari judul, topik, atau kata kunci...">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+    </div>
+
+    <nav class="sticky-nav">
+        <div class="nav-container">
+            <button class="filter-btn active" onclick="setCategory('all', this)">Indeks</button>
+            <button class="filter-btn" onclick="setCategory('ekonomi', this)">Ekonomi</button>
+            <button class="filter-btn" onclick="setCategory('teknologi', this)">Teknologi</button>
+            <button class="filter-btn" onclick="setCategory('humaniora', this)">Humaniora</button>
+            <button class="filter-btn" onclick="setCategory('bebas', this)">Bebas</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="posts-container"></div>
+
+        <div class="load-more-container">
+            <button id="loadMoreBtn" class="btn-load" onclick="loadMore()">Muat Lebih Banyak</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy;2025 nvze dashboard system
+    </footer>
 
     <script>
-        /* ============================================
-           PAGE LOCK LOGIC
-           ============================================ */
-        const LOCK_CODE = '1991';
-        const STORAGE_KEY = 'nvze_blog_unlocked';
-
-        function tryUnlock() {
-            const input = document.getElementById('lockInput');
-            const errorMsg = document.getElementById('lockError');
-            const value = input.value.trim();
-
-            if (value === LOCK_CODE) {
-                // Simpan status unlock di sessionStorage (hilang saat tab ditutup)
-                sessionStorage.setItem(STORAGE_KEY, 'true');
-                unlockPage();
-            } else {
-                input.classList.add('error');
-                errorMsg.classList.add('show');
-                input.value = '';
-                setTimeout(() => input.classList.remove('error'), 500);
-                input.focus();
-            }
-        }
-
-        function unlockPage() {
-            document.body.classList.remove('locked');
-            document.getElementById('lockOverlay').classList.add('hidden');
-            // Fokus ke search input setelah unlock
-            setTimeout(() => {
-                const searchInput = document.getElementById('searchInput');
-                if (searchInput) searchInput.focus();
-            }, 400);
-        }
-
-        function lockPage() {
-            document.body.classList.add('locked');
-            document.getElementById('lockOverlay').classList.remove('hidden');
-            sessionStorage.removeItem(STORAGE_KEY);
-        }
-
-        // Cek status unlock saat halaman dimuat
-        document.addEventListener('DOMContentLoaded', () => {
-            if (sessionStorage.getItem(STORAGE_KEY) === 'true') {
-                unlockPage();
-            } else {
-                // Fokus ke input lock
-                setTimeout(() => {
-                    const lockInput = document.getElementById('lockInput');
-                    if (lockInput) lockInput.focus();
-                }, 300);
-            }
-
-            // Enter key untuk unlock
-            const lockInput = document.getElementById('lockInput');
-            if (lockInput) {
-                lockInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') tryUnlock();
-                });
-            }
-        });
-
-        /* ============================================
-           BLOG LOGIC
-           ============================================ */
+        /* DATABASE POST */
         const allPosts = [
             { title: "Asmaul Husna ", cat: "bebas", date: "06 Nov 2026", desc: "Kompas nama", link: "asmaul_husna_kompas_spiritual_99_nama_allah.html" },
             { title: "Financial Instrument", cat: "ekonomi", date: "11 Oct 2026", desc: "Eksplorasi mendalam tentang instrumen keuangan, mulai dari teori nilai waktu uang, penilaian aset, struktur pasar, hingga derivatif dan manajemen risiko — disertai formulasi matematis yang rigorous", link: "financial_instrument.html" },
@@ -802,7 +534,7 @@
             { title: "Edge Computing ", cat: "teknologi", date: "03 Dec 2025", desc: "Pemrosesan data semakin bergeser dari cloud ke perangkat tepi (edge) seperti sensor IoT, kendaraan otonom, dan perangkat mobile. Ini memungkinkan analisis real-time dengan latensi rendah dan mengurangi beban bandwidth.", link: "edge-computing.html" },
             { title: "Big Data: Elaborasi Komprehensif", cat: "teknologi", date: "03 Dec 2025", desc: "Dari Fondasi Filosofis hingga Implementasi Teknologi Mutakhir - Sebuah Pandangan Holistik tentang Revolusi Data", link: "big-data.html" },
             { title: "Cerdas Financial: Hikmah dari Jepara", cat: "humaniora", date: "03 Dec 2025", desc: "Sebuah cerita tentang tiga sahabat yang menemukan arti kebebasan finansial", link: "cerdas-finansial.html" },
-            { title: "Tiga Jejak di Tanah Kebumen", cat: "humaniora", date: "02 Dec 2025", desc: "“Kayu itu seperti manusia, Nak,” begitu ia selalu berkata kepada siapapun yang mau mendengarkan. “Ada yang keras kepala seperti jati, ada yang lentur seperti bambu, ada yang harum seperti cendana. Tugas kita bukan melawan sifatnya, tapi menemukan bentuk yang paling cocok untuk jiwanya.”", link: "tiga-jejak.html" },
+            { title: "Tiga Jejak di Tanah Kebumen", cat: "humaniora", date: "02 Dec 2025", desc: "\"Kayu itu seperti manusia, Nak,\" begitu ia selalu berkata kepada siapapun yang mau mendengarkan. \"Ada yang keras kepala seperti jati, ada yang lentur seperti bambu, ada yang harum seperti cendana. Tugas kita bukan melawan sifatnya, tapi menemukan bentuk yang paling cocok untuk jiwanya.\"", link: "tiga-jejak.html" },
             { title: "kondisi ekonomi mikro indonesia 2025", cat: "ekonomi", date: "03 Dec 2025", desc: "kondisi ekonomi mikro Indonesia 2025 melalui percakapan empat tokoh fiksi di Warung Pak Joko", link: "ekonomi mikro indonesia.html" },
             { title: "Apa itu kalkulus?", cat: "teknologi", date: "02 Dec 2025", desc: "Banyak orang gagal belajar kalkulus karena kehilangan peta besar (big picture). Ini adalah matematika tentang perubahan (dinamis), bukan benda diam (statis).", link: "kalkulus.html" },
             { title: "Kabut Likuiditas di Kaki Cikuray", cat: "ekonomi", date: "02 Dec 2025", desc: "Sebuah Diskursus Ekonomi dalam Sunyi", link: "kabut-likuiditas.html" },
@@ -839,11 +571,12 @@
             { title: "pengendali arus uang", cat: "humaniora", date: "01 Feb 2025", desc: "Total aset perusahaan kamu tumbuh agresif tiga tahun berturut-turut. Tapi hanya 10% yang berasal dari paid-up capital. Artinya, kamu hebat dalam leverage. Tapi leverage kamu bukan dari profitabilitas. Tapi dari… cerita.", link: "post-12.html" },
             { title: "Al-A'immah Al-Arba'ah", cat: "humaniora", date: "29 Nov 2025", desc: "Analisis Komprehensif Biografi, Metodologi, dan Warisan Intelektual Empat Imam Mazhab Sunni", link: "post-16.html" },
             { title: "dunia persepsi", cat: "humaniora", date: "01 Feb 2025", desc: "Apa pandangan Anda tentang sektor IT di China?", link: "post-13.html" },
-            { title: "dilema dua raksasa", cat: "humaniora", date: "27 Nov 2025", desc: 'Selama puluhan tahun, "Bebas Aktif" menjadi mantra suci diplomasi Indonesia. Namun, di tengah persaingan memanas antara Amerika Serikat dan Tiongkok, apakah posisi netral masih menjadi tameng yang aman, atau justru jebakan yang berbahaya?', link: "post-14.html" },
+            { title: "dilema dua raksasa", cat: "humaniora", date: "27 Nov 2025", desc: "Selama puluhan tahun, \"Bebas Aktif\" menjadi mantra suci diplomasi Indonesia. Namun, di tengah persaingan memanas antara Amerika Serikat dan Tiongkok, apakah posisi netral masih menjadi tameng yang aman, atau justru jebakan yang berbahaya?", link: "post-14.html" },
             { title: "TAYANGKAN", cat: "bebas", date: "28 Nov 2025", desc: "pastikan artikelnya sudah ada di repo", link: "post-3.html" },
             { title: "posting", cat: "bebas", date: "29 Nov 2025", desc: "bikin baru dan edit", link: "post-19.html" },
         ];
 
+        // --- LOGIC SYSTEM ---
         let currentCategory = 'all';
         let searchQuery = '';
         let displayLimit = 15;
