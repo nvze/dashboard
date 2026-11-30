@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Di Tepi Batas Kemampuan | nseReview.</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    body { background-color: #f6f3ee; font-family: 'Lora', Georgia, serif; }
+    .font-head { font-family: 'Poppins', sans-serif; }
+    .ribbon {
+      width: 2.6rem;
+      height: 3.2rem;
+      background: #a98b5b;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+    }
+    .story p { margin-bottom: 1.15rem; line-height: 1.95; font-size: 1.06rem; color: #2b2622; text-align: justify; }
+    .story em { color: #4a3f2e; }
+    .story strong { color: #111; }
+    .formula {
+      background: #fffdf9;
+      border: 1.5px solid #1a1a1a;
+      padding: 0.9rem 1rem;
+      margin: 1.4rem 0;
+      overflow-x: auto;
+    }
+    .formula-label {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #a98b5b;
+      margin-bottom: 0.3rem;
+    }
+    mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+    .dialog { border-left: 4px solid #a98b5b; padding-left: 1rem; }
+  </style>
+</head>
+
+<body class="text-stone-900">
+
+  <!-- Logo -->
+  <header class="max-w-4xl mx-auto px-5 pt-8">
+    <div class="font-head font-extrabold text-2xl tracking-tight text-black">nseReview<span class="text-sky-300">.</span></div>
+  </header>
+
+  <!-- Judul -->
+  <section class="max-w-4xl mx-auto px-5 pt-10 pb-6 text-center">
+    <p class="font-head text-sm font-semibold tracking-widest uppercase text-[#a98b5b] mb-3">Cerita Pendek</p>
+    <h1 class="font-head font-black text-4xl md:text-6xl leading-tight text-black">DI TEPI BATAS<br>KEMAMPUAN</h1>
+    <p class="font-head mt-5 text-stone-600 text-base md:text-lg">Empat insinyur industri muda, enam minggu, dan satu pelajaran tentang cara belajar apa pun dengan lebih cepat.</p>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-5 pb-16">
+
+    <!-- Prolog -->
+    <article class="bg-white border border-stone-800 p-6 md:p-10 story">
+
+      <h2 class="font-head font-extrabold text-2xl md:text-3xl mb-5 text-black">Prolog: Hujan Pukul Empat</h2>
+
+      <p>Hujan turun di Bandung seperti biasa: tanpa permisi dan tanpa jadwal, tetapi selalu tepat ketika orang baru saja merasa aman meninggalkan payung di kamar kos. Dari jendela Laboratorium Sistem Produksi di lantai dua, Nadia Paramitha memandangi atap-atap basah kampus Ganesha. Di layar laptopnya terbuka sebuah surel pengumuman yang sudah ia baca lima kali. Tim mereka lolos ke babak final Kompetisi Studi Kasus Teknik Industri tingkat nasional. Waktu persiapan tinggal enam minggu.</p>
+
+      <p>Bukan tenggat itu yang membuat dadanya sesak. Soal final tahun ini menuntut kemampuan yang belum dikuasai dengan baik oleh satu pun anggota timnya, yaitu membangun model simulasi kejadian diskret (<em>discrete-event simulation</em>) untuk lini inspeksi sebuah pabrik garmen di Majalaya. Model itu harus dipertahankan di hadapan juri yang konon tidak segan menusuk bagian paling lemah dari sebuah argumen.</p>
+
+      <p>"Jadi, kita mulai dari mana?" tanya Raka Aditya sambil memutar-mutar pulpen. Mahasiswa semester tujuh itu kurus, berkacamata, dan jarang bicara kalau tidak perlu. Di antara teman-temannya ia dikenal sebagai orang yang bisa membuat kode berjalan dengan tenang, bahkan ketika tenggat sudah menempel di punggung.</p>
+
+      <p>"Mulai dari satu hal dulu," sahut Dimas Pratama dari kursi pojok. Tubuhnya tinggi besar, suaranya berat, dan ia adalah dewa statistik di angkatan mereka. Dimas punya keyakinan yang hampir religius pada kerja maraton. "Sabtu ini kita kurung diri dua belas jam penuh. Tutorial simulasi dari awal sampai akhir. Senin kita sudah mahir."</p>
+
+      <p>Nadia menoleh. Sebagai ketua tim, ia tahu kalimat yang terdengar paling meyakinkan sering kali menjadi kalimat yang paling perlu diperiksa. Namun hari itu ia belum punya bantahan, hanya rasa janggal yang belum bernama.</p>
+
+      <p>Ia belum tahu bahwa enam minggu berikutnya akan mengubah cara keempat orang itu memandang kata "belajar".</p>
+
+      <figure class="my-8 border border-stone-800 bg-[#fffdf9] p-3">
+        <img src="any_skill_faster.jpg" alt="Infografik How to Learn Any Skill Faster oleh Nir Eyal" class="w-full h-auto">
+        <figcaption class="font-head text-sm text-stone-600 mt-3 text-center">Infografik <em>How to Learn Any Skill Faster</em> karya Nir Eyal, yang kelak menjadi pegangan tim Nadia.</figcaption>
+      </figure>
+
+      <!-- Bagian 1 -->
+      <div class="flex items-start gap-4 mt-10 mb-5">
+        <div class="ribbon flex items-start justify-center pt-2 text-white font-head font-extrabold text-xl shrink-0">1</div>
+        <h2 class="font-head font-extrabold text-2xl md:text-3xl text-black leading-tight">Sabtu yang Panjang</h2>
+      </div>
+
+      <p>Sabtu itu mereka menempati meja panjang di sebuah kedai kopi di Dago Atas. Dari jendelanya, lampu-lampu kota tampak seperti taburan butir emas di dasar cekungan. Dimas membawa termos kopi sendiri, Raka membawa dua <em>power bank</em>, dan Nadia membawa buku catatan bergaris yang mulai lusuh.</p>
+
+      <p>Mereka membuka sebuah tutorial video berdurasi panjang tentang simulasi antrean. Seorang pemandu bersuara tenang menunjukkan cara membuat pembangkit kedatangan, mendefinisikan sumber daya, menulis aturan antrean, lalu mengumpulkan statistik. Setiap kali ia mengetik satu baris, ketiganya mengetik baris yang sama. Setiap kali ia menjelaskan, ketiganya mengangguk. Kalau ada yang tertinggal, video dijeda dan ditonton ulang sampai semuanya sejajar.</p>
+
+      <p>Menjelang pukul delapan malam, model mereka berjalan. Grafik antrean muncul dengan rapi, dan angka-angka keluar tanpa pesan galat. Dimas menyandarkan punggung dengan senyum puas yang mengembang lebar.</p>
+
+      <p>"Lancar, kan?" katanya. "Apa kubilang. Dua belas jam, beres."</p>
+
+      <p>Raka mengangguk. Nadia pun ikut tersenyum, tetapi dengan setengah hati. Semuanya memang terasa lancar, dan itulah yang menggelisahkannya. Sepanjang hari ia hampir tidak pernah macet, padahal belajar sesuatu yang benar-benar baru seharusnya sesekali membuat kepala berasap.</p>
+
+      <p>Keesokan paginya, Minggu, Nadia memutuskan melakukan uji kecil. Ia menutup semua tab tutorial dan membuka berkas kosong. Tugasnya sederhana, yaitu membuat model satu server dengan antrean tunggal, persis seperti yang dikerjakan kemarin selama kurang lebih satu jam.</p>
+
+      <p>Kursor berkedip di layar kosong, dan Nadia tidak tahu harus mengetik apa.</p>
+
+      <p>Ia mengirim pesan ke grup tim: <em>"Coba tutup tutorialnya, lalu bikin model antrean paling sederhana dari nol. Jangan ngintip."</em> Setengah jam kemudian, Raka membalas dengan stiker kucing menangis. Dimas membalas lebih panjang: <em>"Tadi kan gampang. Kok sekarang aku blank, ya?"</em></p>
+
+      <p>Senin sore, Nadia menceritakan semuanya kepada Pak Hendra Wiranata, dosen Sistem Produksi sekaligus pembimbing tim. Lelaki berambut memutih itu sedang menyeruput kopi tubruk dari gelas kaca tebal. Ia mendengarkan tanpa menyela, lalu tersenyum seperti orang yang sudah menunggu pertanyaan itu bertahun-tahun.</p>
+
+      <div class="dialog my-6">
+        <p>"Kelancaran itu mudah sekali disangka kecakapan, Nad," katanya. "Latihan yang mulus membuat suatu keterampilan terasa akrab, dan keakraban terasa seperti kemampuan. Padahal yang kalian lakukan Sabtu kemarin adalah <em>mengenali</em>, bukan <em>membangun</em>. Pemandu di video itu yang berpikir, kalian cuma mengikuti."</p>
+        <p>"Jadi dua belas jam itu sia-sia, Pak?"</p>
+        <p>"Tidak sia-sia, tetapi sangat tidak efisien. Seorang psikolog bernama Robert Bjork menyebut kesulitan yang menyehatkan sebagai <em>desirable difficulties</em>. Kesulitan memaksa otak membangun ulang keterampilan, bukan sekadar mengenalinya. Dan yang kalian bangun ulang itulah yang bertahan."</p>
+      </div>
+
+      <p>Nadia mencatat kalimat itu di buku bergarisnya, lalu menggarisbawahinya dua kali. Di luar, gerimis mulai turun lagi.</p>
+
+      <!-- Bagian 2 -->
+      <div class="flex items-start gap-4 mt-10 mb-5">
+        <div class="ribbon flex items-start justify-center pt-2 text-white font-head font-extrabold text-xl shrink-0">2</div>
+        <h2 class="font-head font-extrabold text-2xl md:text-3xl text-black leading-tight">Tiga Zona di Papan Tulis</h2>
+      </div>
+
+      <p>Selasa sore, keempatnya berkumpul di ruang diskusi dosen. Pak Hendra mengambil spidol dan menggambar tiga lingkaran sepusat di papan tulis, seperti sasaran panah. Di lingkaran terdalam ia menulis <strong>Zona Nyaman</strong>, di lingkaran tengah <strong>Zona Belajar</strong>, dan di cincin terluar <strong>Zona Panik</strong>.</p>
+
+      <p>"Latihan selalu jatuh ke salah satu dari tiga pita ini," katanya, "dan masing-masing meramalkan hasil yang berbeda. Zona nyaman adalah pekerjaan yang sudah kalian kuasai, sehingga hampir tidak ada yang berubah di sana. Zona panik adalah kesulitan yang terlalu tinggi, sampai otak berhenti berfungsi dan pembelajaran ikut berhenti. Keterampilan hanya terbentuk di antara keduanya, tepat di seberang batas kemampuan kalian saat ini. Anders Ericsson menyebutnya <em>deliberate practice</em>."</p>
+
+      <p>Dimas mengerutkan dahi. "Berarti Sabtu kemarin kami ada di zona yang mana, Pak?"</p>
+
+      <p>"Menurutmu?"</p>
+
+      <p>Dimas terdiam sebentar, lalu tertawa pendek. "Zona nyaman. Pemandunya yang kerja keras, kami cuma menyalin."</p>
+
+      <p>"Dan kalau sekarang saya minta kalian langsung membangun model lengkap lini Majalaya dengan empat belas stasiun?"</p>
+
+      <p>"Panik," jawab Raka cepat. Semua tertawa.</p>
+
+      <p>Nadia memandangi papan tulis cukup lama. Sebagai calon insinyur industri, ia tidak puas dengan metafora. Ia ingin ukuran. Ia menulis di bukunya sebuah aturan praktis buatan sendiri, dan menegaskan kepada timnya bahwa itu bukan hukum alam. Jika <em>s</em> adalah proporsi percobaan yang berhasil pada satu sesi latihan, ia mencari tugas dengan:</p>
+
+      <div class="formula">
+        <div class="formula-label">Aturan praktis Nadia</div>
+        \[ 0{,}6 \le s \le 0{,}85 \]
+      </div>
+
+      <p>"Kalau nyaris selalu berhasil, tugasnya terlalu mudah," jelasnya. "Kalau lebih sering gagal daripada berhasil, tugasnya terlalu berat. Kita cari tugas yang gagal sesekali, tetapi masih bisa diperbaiki."</p>
+
+      <p>Pak Hendra mengangguk dan menambahkan sesuatu yang membuat Nadia teringat kuliah Ergonomi dan Perancangan Sistem Kerja. "Kalian tentu kenal kurva belajar. Waktu penyelesaian satu unit pekerjaan menurun secara teratur setiap kali jumlah pengulangan berlipat dua."</p>
+
+      <p>Ia menuliskan modelnya:</p>
+
+      <div class="formula">
+        <div class="formula-label">Kurva belajar (model Wright)</div>
+        \[ T_n = T_1 \cdot n^{b}, \qquad b = \frac{\ln r}{\ln 2} \]
+      </div>
+
+      <p>"Dengan <em>r</em> sebesar 0,8, artinya waktu turun dua puluh persen setiap pengulangan berlipat dua, maka nilai <em>b</em> adalah:"</p>
+
+      <div class="formula">
+        \[ b = \frac{\ln 0{,}8}{\ln 2} \approx -0{,}322 \]
+      </div>
+
+      <p>"Jika pengerjaan pertama memakan 60 menit, pengerjaan kedelapan menjadi:"</p>
+
+      <div class="formula">
+        \[ T_8 = 60 \cdot 8^{-0{,}322} \approx 60 \cdot 0{,}512 \approx 30{,}7 \text{ menit} \]
+      </div>
+
+      <p>"Tetapi ingat," lanjut Pak Hendra sambil mengetuk papan tulis, "kurva ini hanya turun kalau pengulangannya terjadi di zona belajar. Mengulang sesuatu di zona nyaman cuma menghasilkan garis datar yang tampak sibuk."</p>
+
+      <p>Sore itu mereka menyusun target pertama. Tidak ada lagi tutorial yang dibuka berdampingan dengan layar kerja. Mereka akan menutup tutorial, mencoba membuat model antrean satu server dari ingatan, dan membiarkan diri salah. Nadia menulis di papan tulis sebuah kalimat yang kemudian menjadi semacam semboyan tim: <strong>Kalau tidak pernah salah, berarti belum belajar.</strong></p>
+
+      <!-- Bagian 3 -->
+      <div class="flex items-start gap-4 mt-10 mb-5">
+        <div class="ribbon flex items-start justify-center pt-2 text-white font-head font-extrabold text-xl shrink-0">3</div>
+        <h2 class="font-head font-extrabold text-2xl md:text-3xl text-black leading-tight">Tiga Puluh Menit, Lima Hari</h2>
+      </div>
+
+      <p>Rencana kedua adalah soal jadwal, dan di sinilah Dimas paling keras kepala.</p>
+
+      <p>"Total jamnya sama saja, Nad," protesnya sambil mencoret-coret kalkulator. "Lima kali setengah jam sama dengan dua setengah jam. Satu kali dua setengah jam juga sama dengan dua setengah jam. Mengapa harus dipecah-pecah? Pindah konteks itu kan buang-buang waktu."</p>
+
+      <p>Sebagai insinyur industri, Dimas tahu betul bahwa waktu <em>setup</em> adalah musuh. Argumennya masuk akal, setidaknya di atas kertas pabrik.</p>
+
+      <p>"Otak bukan mesin <em>CNC</em>," jawab Nadia. "Ada kerja yang hanya bisa dilakukan di sela-sela sesi, yaitu konsolidasi. Tiga puluh menit yang terfokus selama lima hari berturut-turut menghasilkan lebih banyak keterampilan daripada satu Sabtu yang panjang, walaupun total jamnya sama. Jeda di antara sesi mengerjakan sesuatu yang tidak sanggup dikerjakan oleh sesi itu sendiri."</p>
+
+      <p>"Data?"</p>
+
+      <p>Nadia tersenyum, sebab ia sudah menduga permintaan itu. Ia membuka buku catatan dan menuliskan kurva lupa sederhana, yang biasa dipakai untuk menggambarkan daya ingat:</p>
+
+      <div class="formula">
+        <div class="formula-label">Kurva lupa</div>
+        \[ R(t) = e^{-t/S} \]
+      </div>
+
+      <p>"<em>R</em> adalah peluang kita masih ingat, <em>t</em> adalah jumlah hari sejak latihan terakhir, dan <em>S</em> adalah kekuatan memori. Anggap setelah sesi maraton, <em>S</em> kita cuma dua hari. Tiga hari kemudian:"</p>
+
+      <div class="formula">
+        \[ R = e^{-3/2} \approx 0{,}223 \]
+      </div>
+
+      <p>"Tinggal dua puluh dua persen. Setiap kali kita berhasil memanggil kembali sebuah ingatan di tengah rasa hampir lupa, <em>S</em> membesar. Kalau setelah lima sesi terpisah <em>S</em> naik menjadi lima hari, maka tiga hari kemudian:"</p>
+
+      <div class="formula">
+        \[ R = e^{-3/5} \approx 0{,}549 \]
+      </div>
+
+      <p>"Lima puluh lima persen dengan total jam yang persis sama," kata Nadia. "Angka <em>S</em>-nya memang perkiraan, tetapi arah efeknya jelas."</p>
+
+      <p>Dimas menatap angka-angka itu lama. Ia tidak mudah dibujuk dengan kata-kata, tetapi ia luluh oleh perhitungan. "Oke," katanya akhirnya. "Aku coba. Tapi kalau tidak ada hasilnya, kalian traktir batagor di Kosambi."</p>
+
+      <p>"Deal," kata Nadia.</p>
+
+      <p>Mereka lalu menyusun tiga aturan latihan yang diadaptasi dari infografik yang disimpan Nadia di ponselnya. Pertama, jangan melatih satu komponen sampai mulus. Setiap sesi memutar tiga komponen model: pembangkit kedatangan, logika antrean dan sumber daya, serta pengumpul statistik. Kedua, jangan mengikuti tutorial sambil membukanya. Mereka menutup tutorial dahulu, mencoba sendiri, baru mengintip jawaban setelah benar-benar buntu. Ketiga, jangan berlatih dengan cara yang sama setiap kali. Tiap sesi, satu kondisi diubah: distribusi waktu layanan, jumlah operator, atau pola giliran kerja.</p>
+
+      <p>Pada hari pertama, Dimas mengeluh bahwa sesi tiga puluh menit terasa sangat menyiksa. Hari kedua, ia mengeluh lagi, tetapi dengan nada lebih pelan. Hari keempat, Rabu pagi di perpustakaan, Nadia memergokinya mengetik pembangkit kedatangan dari ingatan. Hasilnya lambat dan jelek, tetapi seluruhnya buatannya sendiri. Dimas mengangkat wajah dan memandang Nadia dengan ekspresi yang baru, campuran lelah dan takjub.</p>
+
+      <p>"Ini sulit sekali," katanya lirih, "tetapi anehnya aku merasa benar-benar belajar."</p>
+
+      <p>"Itu rasanya zona belajar," jawab Nadia. "Tidak enak, tetapi bekerja."</p>
+
+      <!-- Bagian 4 -->
+      <div class="flex items-start gap-4 mt-10 mb-5">
+        <div class="ribbon flex items-start justify-center pt-2 text-white font-head font-extrabold text-xl shrink-0">4</div>
+        <h2 class="font-head font-extrabold text-2xl md:text-3xl text-black leading-tight">Kesalahan yang Tak Tampak dari Dalam</h2>
+      </div>
+
+      <p>Memasuki minggu ketiga, Raka menyelesaikan model lengkap lini inspeksi Majalaya. Hasilnya cukup rapi. Ada empat belas stasiun, tiga kelompok operator, dan dua pola kedatangan lot kain. Raka datang ke ruang diskusi dengan wajah berseri, membuka laptop, dan menjalankan simulasi lima ratus replikasi.</p>
+
+      <p>"Rata-rata waktu tunggu di stasiun inspeksi akhir adalah 14,2 menit," katanya bangga. "Sudah kuperiksa dua kali. Tidak ada galat."</p>
+
+      <p>Nadia memandangi angka itu. Tidak ada yang tampak salah, tetapi ia gelisah, dan kali ini ia mengenali asal kegelisahannya. Raka telah memeriksa modelnya dua kali dengan perhatian yang sama persis dengan perhatian yang dipakai untuk membangunnya. Memainkan sebuah keterampilan dan menilainya memakai perhatian yang sama, sehingga kesalahan yang kita buat menjadi yang paling sulit kita lihat.</p>
+
+      <p>Nadia berdiri dan menggambar sebuah siklus di papan tulis: empat kotak yang dihubungkan panah melingkar. <em>Langkah satu: coba. Langkah dua: temukan celahnya. Langkah tiga: sesuaikan. Langkah empat: coba lagi.</em> Ia menunjuk kotak kedua.</p>
+
+      <p>"Bagian ini yang paling sulit dikerjakan sendirian," katanya. "Cara tercepat menemukan celah adalah mengajarkannya kepada pemula. Namanya efek <em>protégé</em>. Dimas, kamu jadi muridnya."</p>
+
+      <p>"Aku? Aku sudah ikut membangun model ini."</p>
+
+      <p>"Kamu mengerjakan potongan-potongannya. Kamu belum pernah melihat seluruh alur sebagai orang luar. Raka, jelaskan seakan-akan Dimas belum tahu apa-apa."</p>
+
+      <p>Raka menarik napas dan mulai menerangkan. Pada menit-menit awal, penjelasannya mengalir lancar: kedatangan lot, aturan antrean, waktu layanan. Dimas mengangguk-angguk sambil menopang dagu. Lalu ia mengangkat tangan seperti murid yang bandel.</p>
+
+      <p>"Kenapa pada menit nol semua antrean di modelmu kosong?"</p>
+
+      <p>Raka berhenti. "Karena simulasi dimulai dari awal."</p>
+
+      <p>"Pabrik garmen itu mulai bekerja pukul tujuh, kan? Kamu sendiri yang bilang barusan. Apakah menurutmu pukul tujuh pagi tidak ada tumpukan kain sisa dari shift malam? Masa lini inspeksi di pabrik sungguhan selalu kosong melompong di awal hari?"</p>
+
+      <p>Ruangan mendadak hening. Raka membuka mulut, menutupnya, lalu membukanya lagi. Wajahnya perlahan berubah dari bangga menjadi tegang, lalu menjadi paham.</p>
+
+      <p>"Bias awal," gumamnya. "Periode pemanasan. Aku tidak membuang data dari periode transien. Model mulai dari kondisi kosong, sehingga rata-rata awalnya terlalu rendah."</p>
+
+      <p>"Coba buktikan," kata Nadia. "Kita punya teori antrean untuk memeriksanya. Sederhanakan dulu satu stasiun inspeksi akhir menjadi antrean M/M/1, dengan laju kedatangan 12 unit per jam dan laju layanan 15 unit per jam."</p>
+
+      <p>Mereka menghitungnya bersama di papan tulis. Pertama, utilisasi server:</p>
+
+      <div class="formula">
+        <div class="formula-label">Utilisasi</div>
+        \[ \rho = \frac{\lambda}{\mu} = \frac{12}{15} = 0{,}8 \]
+      </div>
+
+      <p>Kemudian waktu rata-rata di dalam sistem pada kondisi tunak (<em>steady state</em>):</p>
+
+      <div class="formula">
+        <div class="formula-label">Waktu rata-rata dalam sistem</div>
+        \[ W = \frac{1}{\mu - \lambda} = \frac{1}{15 - 12} = \frac{1}{3} \text{ jam} = 20 \text{ menit} \]
+      </div>
+
+      <p>Dan menurut Hukum Little, jumlah rata-rata unit dalam sistem adalah:</p>
+
+      <div class="formula">
+        <div class="formula-label">Hukum Little</div>
+        \[ L = \lambda W = 12 \times \frac{1}{3} = 4 \text{ unit} \]
+      </div>
+
+      <p>"Teori bilang dua puluh menit," kata Dimas pelan. "Simulasimu bilang 14,2. Selisihnya hampir tiga puluh persen." Ia menghitung cepat di kalkulatornya: <em>(20 − 14,2) / 20 = 0,29</em>.</p>
+
+      <p>"Cek dengan Little," tambah Nadia. "Kalau waktu rata-rata simulasi benar 14,2 menit, jumlah unit dalam sistem seharusnya:"</p>
+
+      <div class="formula">
+        \[ L_{\text{sim}} = 12 \times \frac{14{,}2}{60} \approx 2{,}84 \text{ unit} \]
+      </div>
+
+      <p>"Padahal teori menuntut empat. Model Raka bukan sekadar meleset. Ia secara sistematis mengecilkan kemacetan, dan itu berbahaya sekali kalau rekomendasinya dipakai untuk memutuskan jumlah operator."</p>
+
+      <p>Raka menyandarkan kepala ke meja dan tertawa getir. "Kalau juri yang menemukan ini, habislah kita."</p>
+
+      <p>Malam itu ia memperbaiki modelnya. Ia menambahkan periode pemanasan menggunakan metode grafis Welch, membuang lima ratus pengamatan awal tiap replikasi, dan menjalankan ulang. Hasil baru muncul pada layar: rata-rata waktu tunggu 19,6 menit, hanya dua persen dari nilai teoretis. Raka menatapnya lama, lalu mengirim pesan singkat ke grup: <em>"Terima kasih, Dim. Pertanyaanmu yang paling cerdas minggu ini justru yang paling polos."</em></p>
+
+      <p>Dimas membalas dengan stiker batagor.</p>
+
+      <!-- Bagian 5 -->
+      <div class="flex items-start gap-4 mt-10 mb-5">
+        <div class="ribbon flex items-start justify-center pt-2 text-white font-head font-extrabold text-xl shrink-0">5</div>
+        <h2 class="font-head font-extrabold text-2xl md:text-3xl text-black leading-tight">Janji yang Dipasang pada Jam</h2>
+      </div>
+
+      <p>Minggu keempat adalah minggu yang paling berat, bukan karena materinya, melainkan karena semangat. Antusiasme di awal sudah menguap. Tugas kuliah menumpuk, hujan semakin sering, dan bangun pukul enam pagi untuk latihan tiga puluh menit terasa seperti pengorbanan yang tidak masuk akal.</p>
+
+      <p>Pada Rabu pagi, Nadia mendapati hanya dirinya sendiri yang datang ke perpustakaan. Raka mengirim pesan bahwa ia kesiangan. Dimas tidak mengirim apa-apa. Di sudut ruangan, Nadia membuka kembali infografik yang tersimpan di ponselnya, pada bagian kelima: <em>"Rencana bekerja lebih baik bila ditempeli waktu."</em></p>
+
+      <p>Ia membaca rinciannya sekali lagi. Dalam penelitian Gollwitzer dan Brandstätter pada 1997, mahasiswa yang menuliskan kapan dan di mana mereka akan mengerjakan suatu tugas menyelesaikannya sekitar tujuh puluh persen dari waktu. Mereka yang tidak menuliskannya hanya menyelesaikan sekitar tiga puluh persen. Kuncinya terletak pada rencana berpola <em>jika-maka</em>, yang menyerahkan keputusan kepada jam, bukan kepada kemauan di pagi hari.</p>
+
+      <p>Siang itu, Nadia menyusun ulang jadwal tim di papan tulis dengan format baru. Tidak ada lagi kalimat samar seperti "latihan simulasi minggu ini". Gantinya adalah kalimat-kalimat tegas:</p>
+
+      <p class="!text-center"><strong>Jika pukul 06.45 hari Senin, maka aku duduk di meja nomor tiga perpustakaan dan membuka berkas kosong.</strong><br>
+      <strong>Jika pukul 06.45 hari Selasa, maka aku berlatih komponen pengumpul statistik.</strong></p>
+
+      <p>"Ini terdengar seperti trik psikologi murahan," komentar Dimas sambil menyilangkan tangan, walaupun matanya menyiratkan rasa ingin tahu.</p>
+
+      <p>"Murahan, tetapi terukur," balas Nadia. "Mau kuhitung?"</p>
+
+      <p>Ia menuliskan sebuah model sederhana. Misalkan ada lima sesi latihan dalam seminggu, dan kita menargetkan paling sedikit empat di antaranya terlaksana. Jika peluang setiap sesi terlaksana adalah <em>p</em> dan sesi-sesi itu saling bebas, jumlah sesi yang terlaksana mengikuti sebaran binomial:</p>
+
+      <div class="formula">
+        <div class="formula-label">Peluang minimal empat dari lima sesi</div>
+        \[ P(X \ge 4) = \sum_{k=4}^{5} \binom{5}{k} p^{k} (1-p)^{5-k} \]
+      </div>
+
+      <p>"Dengan <em>p</em> sebesar 0,7, nilainya:"</p>
+
+      <div class="formula">
+        \[ P(X \ge 4) = 5(0{,}7)^4(0{,}3) + (0{,}7)^5 = 0{,}360 + 0{,}168 \approx 0{,}528 \]
+      </div>
+
+      <p>"Sedangkan dengan <em>p</em> sebesar 0,3:"</p>
+
+      <div class="formula">
+        \[ P(X \ge 4) = 5(0{,}3)^4(0{,}7) + (0{,}3)^5 = 0{,}028 + 0{,}002 \approx 0{,}031 \]
+      </div>
+
+      <p>"Lima puluh tiga persen berbanding tiga persen," kata Nadia. "Selisihnya tujuh belas kali lipat, hanya karena menempelkan waktu dan tempat pada niat. Memang asumsi kebebasan antarsesi itu penyederhanaan, tetapi pesannya tegas. Rencana tanpa jam adalah doa, bukan prosedur."</p>
+
+      <p>Pak Hendra yang kebetulan lewat dan ikut mendengarkan menimpali sambil membawa gelas kopinya. "Itulah mengapa pabrik yang baik tidak menggantungkan proses kritis pada motivasi operator. Kita menuliskannya sebagai standar kerja. Hari ini kalian belajar menjadi standar kerja bagi diri sendiri."</p>
+
+      <p>Dimas menghela napas panjang, lalu mengambil spidol dan menuliskan jadwal pribadinya di papan tulis dengan huruf besar-besar. Kemudian ia memasang alarm ponselnya dengan label baru: <em>"Meja nomor tiga."</em></p>
+
+      <p>Hasilnya tidak instan, tetapi terasa. Pada minggu kelima, keempat orang itu hampir tidak pernah absen. Tidak ada drama bangun pagi, tidak ada perdebatan batin, karena keputusan sudah dibuat oleh jam. Kemauan mereka hanya perlu menuruti.</p>
+
+      <!-- Bagian 6 -->
+      <div class="flex items-start gap-4 mt-10 mb-5">
+        <div class="ribbon flex items-start justify-center pt-2 text-white font-head font-extrabold text-xl shrink-0">6</div>
+        <h2 class="font-head font-extrabold text-2xl md:text-3xl text-black leading-tight">Juri, Pertanyaan, dan Hujan Berikutnya</h2>
+      </div>
+
+      <p>Babak final berlangsung di sebuah ruang pertemuan berpendingin udara di Surabaya. Empat tim berdiri bergantian di depan lima juri dari kalangan akademisi dan praktisi manufaktur. Tim dari Bandung tampil di urutan ketiga. Nadia membuka paparan dengan masalah, Dimas menjelaskan analisis statistik, Raka mempresentasikan model, dan Pak Hendra duduk di barisan belakang dengan tangan terlipat, berusaha terlihat tenang.</p>
+
+      <p>Presentasi berjalan mulus sampai sesi tanya jawab. Seorang juri perempuan berkacamata tipis, praktisi senior di sebuah perusahaan tekstil, mencondongkan badan.</p>
+
+      <p>"Saya lihat hasil simulasi Anda menunjukkan waktu tunggu rata-rata di inspeksi akhir sekitar 19 menit. Apakah Anda sudah memperhitungkan bias kondisi awal? Banyak peserta lupa bahwa model dimulai dari lini yang kosong."</p>
+
+      <p>Raka tersenyum tipis, nyaris tak terlihat. Ia maju selangkah. "Betul, Bu. Pada versi awal model kami, rata-rata waktu tunggu hanya 14,2 menit, padahal perhitungan teoretis antrean M/M/1 pada stasiun yang sama memberikan 20 menit. Kami menemukan selisih itu saat saya menjelaskan model kepada rekan tim yang belum terlibat. Setelah menambahkan periode pemanasan dengan metode Welch, hasil kami menjadi 19,6 menit. Itu sudah dua persen dari nilai teoretis, dan konsisten dengan Hukum Little."</p>
+
+      <p>Juri itu terdiam sebentar, lalu mengangguk pelan sambil menulis sesuatu. Nadia merasakan dadanya menghangat. Pertanyaan yang ditakutkan banyak peserta, bagi mereka justru sudah menjadi sahabat lama yang pernah menamparnya di minggu ketiga.</p>
+
+      <p>Sore itu pengumuman dibacakan. Tim dari Bandung meraih juara kedua, hanya terpaut beberapa poin dari tim dari sebuah universitas di Yogyakarta. Dimas bersorak lebih keras daripada siapa pun, sementara Raka sibuk mengusap kacamatanya yang berembun. Pak Hendra naik ke panggung kecil, menyalami mereka satu per satu, dan berbisik kepada Nadia, "Piala itu bagus. Tetapi cara kalian belajar yang akan awet."</p>
+
+      <p>Dalam perjalanan pulang, kereta api melaju melewati sawah-sawah gelap di tepi Jawa Tengah. Mereka bertiga duduk berhadapan sambil menyantap bekal seadanya. Dimas, yang dulu paling bersemangat membela kerja maraton, tiba-tiba berkata, "Aku mau mengajari adik tingkat belajar simulasi, mulai bulan depan."</p>
+
+      <p>"Bagus," kata Nadia. "Pakai cara apa?"</p>
+
+      <p>"Tiga puluh menit sehari. Tutorial ditutup. Satu kondisi diubah tiap sesi." Ia menyeringai. "Dan jadwalnya kutempeli jam, supaya tidak ada yang mengandalkan kemauan pagi hari."</p>
+
+      <p>Raka tertawa. "Dan yang pertama kali kamu ajari harus kamu suruh menjelaskan balik ke kamu, kan?"</p>
+
+      <p>"Tentu saja. Pemula itu cermin paling jujur."</p>
+
+      <p>Beberapa hari kemudian, hujan turun lagi di Bandung, tanpa permisi dan tanpa jadwal, seperti biasa. Nadia berdiri di jendela lantai dua laboratorium, memegang gelas teh hangat. Di buku catatan bergarisnya yang makin lusuh, ia menulis sebuah kalimat baru di halaman kosong. Bukan target, bukan resolusi, melainkan sebuah rencana yang punya jam dan tempat:</p>
+
+      <p class="!text-center"><strong>Jika pukul 07.00 hari Selasa, maka aku mulai belajar hal yang belum kukuasai, dan aku membiarkan diri salah.</strong></p>
+
+      <p>Ia tersenyum, menutup buku, lalu menatap hujan yang jatuh di atas atap-atap kampus Ganesha. Ia kini tahu bahwa keterampilan tidak lahir dari jam yang panjang, melainkan dari keberanian berdiri tepat di tepi batas kemampuan, sedikit di seberang apa yang sudah kita bisa, lalu mencoba lagi.</p>
+
+    </article>
+
+    <!-- Tautan kembali -->
+    <div class="mt-10 text-center">
+      <a href="https://imnxx.vercel.app" class="inline-block font-head font-bold bg-[#a98b5b] text-white px-8 py-3 border border-stone-900 hover:bg-stone-900 transition-colors">
+        Kembali ke Dashboard
+      </a>
+    </div>
+  </main>
+
+  <footer class="bg-[#a98b5b] text-white">
+    <div class="max-w-4xl mx-auto px-5 py-5 flex items-center justify-between font-head">
+      <span class="font-extrabold text-lg">nseReview<span class="text-sky-300">.</span></span>
+      <span class="text-sm">Terinspirasi dari infografik <em>How to Learn Any Skill Faster</em></span>
+    </div>
+  </footer>
+
+</body>
+</html>
