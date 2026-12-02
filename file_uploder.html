@@ -17,7 +17,6 @@
 
         body {
             background-color: #1a1a1a;
-            /* Pola latar belakang garis-garis mesh baja industrial */
             background-image: linear-gradient(335deg, #141414 23px, transparent 23px),
                               linear-gradient(155deg, #141414 23px, transparent 23px),
                               linear-gradient(335deg, #141414 23px, transparent 23px),
@@ -35,8 +34,8 @@
         .industrial-panel {
             background-color: #2b2b2b;
             border: 4px solid #3d3d3d;
-            border-top: 6px solid #e67e22; /* Aksen warna karat / oranye industrial */
-            border-radius: 0px; /* Industrial bersifat kaku & angular */
+            border-top: 6px solid #e67e22;
+            border-radius: 0px;
             width: 100%;
             max-width: 560px;
             padding: 35px;
@@ -44,7 +43,6 @@
             position: relative;
         }
 
-        /* Rivet/Baut Dekorasi Sudut Panel */
         .industrial-panel::before, .industrial-panel::after {
             content: '';
             position: absolute;
@@ -57,7 +55,6 @@
         .industrial-panel::before { top: 10px; left: 10px; }
         .industrial-panel::after { top: 10px; right: 10px; }
 
-        /* LOGO nseUpload CUSTOM */
         .logo-container {
             text-align: center;
             margin-bottom: 25px;
@@ -76,7 +73,7 @@
         }
 
         .logo-dot {
-            color: #00d2ff; /* Warna biru muda menyala */
+            color: #00d2ff;
             font-size: 36px;
             line-height: 0;
             text-shadow: 0 0 10px rgba(0, 210, 255, 0.8);
@@ -90,7 +87,6 @@
             margin-top: 5px;
         }
 
-        /* FORM CONTROLS */
         .control-group {
             margin-bottom: 20px;
         }
@@ -105,6 +101,16 @@
             letter-spacing: 1px;
         }
 
+        .hint-text {
+            display: block;
+            font-size: 10px;
+            color: #666;
+            margin-top: 4px;
+            font-style: italic;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
         input[type="text"],
         input[type="password"] {
             width: 100%;
@@ -112,7 +118,7 @@
             font-size: 14px;
             background-color: #1e1e1e;
             border: 2px solid #444;
-            color: #00ff66; /* Warna font monitor terminal jadul */
+            color: #00ff66;
             border-radius: 0px;
             transition: all 0.2s ease;
         }
@@ -125,7 +131,6 @@
             box-shadow: 0 0 8px rgba(230, 126, 34, 0.5);
         }
 
-        /* INDUSTRIAL UPLOAD ZONE (Tombol Upload Terintegrasi) */
         .upload-zone {
             position: relative;
             margin-bottom: 25px;
@@ -166,7 +171,7 @@
         .file-meta {
             margin-top: 12px;
             font-size: 12px;
-            color: #00d2ff; /* Output info berwarna biru muda */
+            color: #00d2ff;
             word-break: break-all;
             background-color: #1a1a1a;
             padding: 8px;
@@ -174,7 +179,6 @@
             display: none;
         }
 
-        /* SUBMIT BUTTON - HEAVY DUTY MACHINERY STYLE */
         .btn-submit {
             display: block;
             width: 100%;
@@ -209,7 +213,6 @@
             transform: none;
         }
 
-        /* SECONDARY NAVIGATION BUTTON (GITHUB EXPLORER) */
         .btn-explorer {
             display: block;
             width: 100%;
@@ -239,7 +242,6 @@
             border-bottom-width: 2px;
         }
 
-        /* MONITOR STATUS CONSOLE */
         #statusConsole {
             margin-top: 25px;
             padding: 12px;
@@ -247,6 +249,7 @@
             display: none;
             border-left: 4px solid transparent;
             text-transform: uppercase;
+            word-break: break-all;
         }
 
         .console-success {
@@ -298,6 +301,12 @@
     </div>
 
     <div class="control-group">
+        <label for="folderPath">> PATH FOLDER TUJUAN (OPSIONAL)</label>
+        <input type="text" id="folderPath" placeholder="CONTOH: nsecatatan/nvze/PDF">
+        <span class="hint-text">// Kosongkan jika upload ke root repo. Gunakan '/' untuk subfolder bertingkat.</span>
+    </div>
+
+    <div class="control-group">
         <label for="commitMessage">> LOG PESAN COMMIT</label>
         <input type="text" id="commitMessage" value="SYSTEM_UPLOAD: TRANSMISI DATA DILAKUKAN">
     </div>
@@ -327,7 +336,6 @@
 
     let selectedFile = null;
 
-    // Aksi ketika modul upload dipicu
     fileInput.addEventListener('change', function(e) {
         if (e.target.files.length > 0) {
             selectedFile = e.target.files[0];
@@ -366,11 +374,33 @@
         if (mode === 'loading') statusConsole.classList.add('console-loading');
     }
 
-    // Eksekusi pengiriman data ke GitHub
+    // Helper: normalisasi path folder (hapus slash di awal/akhir, rapikan double slash)
+    function normalizeFolderPath(rawPath) {
+        if (!rawPath) return '';
+        let p = rawPath.trim().replace(/\\/g, '/');
+        // Hapus leading slash dan trailing slash
+        p = p.replace(/^\/+/, '').replace(/\/+$/, '');
+        // Rapikan multiple slash jadi single slash
+        p = p.replace(/\/{2,}/g, '/');
+        // Hapus karakter berbahaya seperti '..' untuk mencegah path traversal
+        p = p.split('/').filter(seg => seg && seg !== '.' && seg !== '..').join('/');
+        return p;
+    }
+
+    // Helper: encode setiap segmen path agar aman di URL
+    function encodePath(path) {
+        return path
+            .split('/')
+            .filter(seg => seg.length > 0)
+            .map(seg => encodeURIComponent(seg))
+            .join('/');
+    }
+
     submitBtn.addEventListener('click', async function() {
         const token = document.getElementById('githubToken').value.trim();
         const username = document.getElementById('username').value.trim();
         const repo = document.getElementById('repoName').value.trim();
+        const folderPathRaw = document.getElementById('folderPath').value;
         const commitMsg = document.getElementById('commitMessage').value.trim() || 'SYSTEM_UPLOAD: TRANSMISI DATA DILAKUKAN';
 
         if (!token || !username || !repo) {
@@ -383,6 +413,11 @@
             return;
         }
 
+        const folderPath = normalizeFolderPath(folderPathRaw);
+        // Susun path lengkap: folder/file.pdf
+        const fullPath = folderPath ? `${folderPath}/${selectedFile.name}` : selectedFile.name;
+        const encodedPath = encodePath(fullPath);
+
         writeConsole('MENGONVERSI DATA & TRANSMISI SEDANG BERJALAN...', 'loading');
         submitBtn.disabled = true;
 
@@ -391,8 +426,8 @@
         
         reader.onload = async function () {
             const base64Content = reader.result.split(',')[1];
-            const path = selectedFile.name; 
-            const url = `https://api.github.com/repos/${username}/${repo}/contents/${encodeURIComponent(path)}`;
+            // URL ke file spesifik (dengan path folder)
+            const url = `https://api.github.com/repos/${username}/${repo}/contents/${encodedPath}`;
 
             try {
                 let sha = null;
@@ -406,7 +441,10 @@
 
                 if (checkResponse.ok) {
                     const fileData = await checkResponse.json();
-                    sha = fileData.sha; 
+                    // Hanya gunakan SHA jika memang file (bukan directory)
+                    if (fileData && fileData.type === 'file') {
+                        sha = fileData.sha;
+                    }
                 }
 
                 const bodyData = {
@@ -428,11 +466,14 @@
                 });
 
                 if (uploadResponse.ok) {
-                    writeConsole(`TRANSMISI BERHASIL! BERKAS "${selectedFile.name.toUpperCase()}" SUKSES TERKIRIM KE REPO [${repo.toUpperCase()}].`, 'success');
+                    const successMsg = folderPath
+                        ? `TRANSMISI BERHASIL! BERKAS "${selectedFile.name.toUpperCase()}" TERKIRIM KE [${repo.toUpperCase()}/${folderPath.toUpperCase()}].`
+                        : `TRANSMISI BERHASIL! BERKAS "${selectedFile.name.toUpperCase()}" SUKSES TERKIRIM KE REPO [${repo.toUpperCase()}].`;
+                    writeConsole(successMsg, 'success');
                     resetEngine();
                 } else {
                     const errorData = await uploadResponse.json();
-                    writeConsole(`TRANSMISI GAGAL: ${errorData.message.toUpperCase() || 'UNKNOWN ERROR'}`, 'error');
+                    writeConsole(`TRANSMISI GAGAL: ${(errorData.message || 'UNKNOWN ERROR').toUpperCase()}`, 'error');
                     submitBtn.disabled = false;
                 }
 
