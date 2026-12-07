@@ -3,280 +3,573 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Persamaan Navier–Stokes: Panduan Komprehensif &amp; Ramah Pemula</title>
+  <title>Persamaan Navier–Stokes — Dinamika Fluida Komprehensif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --accent: #0d9488;
-      --border: #e2e8f0;
-      --highlight: #e0f2fe;
+      --bg-canvas: #f3fcf9;
+      --bg-surface: #ffffff;
+      --bg-mint: #e6f7f1;
+      --bg-sky: #e6f4fb;
+      --ink-primary: #0b2229;
+      --ink-secondary: #3b5b63;
+      --ink-muted: #64828a;
+      --aqua: #00a896;
+      --aqua-deep: #028090;
+      --lime: #70e000;
+      --lime-deep: #2b9348;
+      --coral: #ff6b6b;
+      --border-soft: rgba(11, 34, 41, 0.08);
+      --shadow-card: 0 20px 45px -20px rgba(2, 128, 144, 0.16), 0 4px 12px -4px rgba(11, 34, 41, 0.04);
+      --shadow-float: 0 28px 60px -18px rgba(0, 168, 150, 0.25);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(112, 224, 0, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 88% 14%, rgba(0, 168, 150, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 75% 78%, rgba(2, 128, 144, 0.1) 0%, transparent 42%),
+        var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header.hero {
-      background: linear-gradient(135deg, #0f172a 0%, #0369a1 60%, #0d9488 100%);
-      color: #ffffff;
-      padding: 3.5rem 1.5rem;
-      text-align: center;
+    /* Fresh Top Navigation */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(243, 252, 249, 0.82);
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    header.hero h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.8rem, 4vw, 2.75rem);
-      line-height: 1.2;
-    }
-
-    header.hero p {
+    .topnav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      max-width: 720px;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--lime), var(--aqua));
+      box-shadow: 0 0 0 4px rgba(0, 168, 150, 0.16);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-mint);
+      color: var(--aqua-deep);
+    }
+
+    /* Fresh Hero Banner */
+    .hero {
+      max-width: 1080px;
+      margin: 2rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: linear-gradient(125deg, #028090 0%, #00a896 52%, #52b788 100%);
+      color: #ffffff;
+      padding: clamp(2.2rem, 5vw, 4rem);
+      box-shadow: var(--shadow-float);
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-card::before {
+      width: 340px;
+      height: 340px;
+      right: -80px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 70%);
+    }
+
+    .hero-card::after {
+      width: 240px;
+      height: 240px;
+      left: 38%;
+      bottom: -110px;
+      background: radial-gradient(circle, rgba(183, 228, 199, 0.28) 0%, transparent 72%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 0.9rem;
+      font-size: clamp(2rem, 4.8vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 62ch;
       font-size: 1.05rem;
-      color: #e0f2fe;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    main.container {
-      max-width: 920px;
-      margin: -2rem auto 4rem;
-      padding: 0 1.25rem;
+    /* Main Content Layout */
+    .main {
+      max-width: 1080px;
+      margin: 2.25rem auto 4.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 1.75rem;
     }
 
-    article.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.15);
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--aqua-deep);
+      background: var(--bg-mint);
+      padding: 0.25rem 0.7rem;
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
     }
 
     h2 {
-      margin-top: 0;
-      color: var(--primary-dark);
-      font-size: 1.55rem;
-      border-bottom: 2px solid var(--highlight);
-      padding-bottom: 0.45rem;
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
     }
 
     h3 {
-      color: var(--text);
-      font-size: 1.2rem;
-      margin-top: 1.5rem;
+      margin: 1.6rem 0 0.65rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--aqua-deep);
     }
 
-    .formula-box {
-      background: var(--surface-alt);
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
+    p {
+      margin: 0 0 1rem;
+      color: var(--ink-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Math / Formula Blocks */
+    .math-panel {
       margin: 1.25rem 0;
-      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
-      font-size: 1.15rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f0fdf9 0%, #eff8ff 100%);
+      border: 1px solid rgba(0, 168, 150, 0.22);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
       overflow-x: auto;
     }
 
-    .callout {
-      background: var(--highlight);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
+    .term-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 0;
+      display: grid;
+      gap: 0.8rem;
     }
 
-    .figure-box {
+    .term-list li {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--aqua);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      color: var(--ink-secondary);
+    }
+
+    .term-list strong {
+      color: var(--ink-primary);
+    }
+
+    /* Visual Figures */
+    .visual-box {
       margin: 1.5rem 0;
+      padding: 1.25rem;
+      border-radius: 20px;
+      background: #f8fffe;
+      border: 1px solid rgba(0, 168, 150, 0.18);
       text-align: center;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem;
     }
 
-    .figure-box img,
-    .figure-box svg {
+    .visual-box img,
+    .visual-box svg {
       max-width: 100%;
       height: auto;
-      border-radius: 8px;
+      border-radius: 14px;
       display: block;
       margin: 0 auto;
     }
 
-    figcaption {
-      margin-top: 0.65rem;
+    .visual-caption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Pill Grid for Forces & Examples */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+      margin: 1.25rem 0;
+    }
+
+    .mini-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 1.2rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -14px rgba(2, 128, 144, 0.22);
+    }
+
+    .mini-card .chip {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-mint);
+      color: var(--lime-deep);
+      margin-bottom: 0.55rem;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 1.02rem;
+      color: var(--ink-primary);
+    }
+
+    .mini-card p {
       font-size: 0.92rem;
-      color: var(--muted);
+      margin: 0;
+    }
+
+    .banner-quote {
+      margin: 1.35rem 0;
+      padding: 1.1rem 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(0, 168, 150, 0.12), rgba(112, 224, 0, 0.14));
+      border: 1px solid rgba(0, 168, 150, 0.24);
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 1.25rem 0;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      background: #ffffff;
     }
 
     th, td {
-      border: 1px solid var(--border);
-      padding: 0.75rem 0.9rem;
+      padding: 0.85rem 1rem;
       text-align: left;
+      border-bottom: 1px solid var(--border-soft);
       vertical-align: top;
     }
 
     th {
-      background: var(--surface-alt);
-      color: var(--primary-dark);
+      background: var(--bg-mint);
+      color: var(--ink-primary);
       font-weight: 700;
     }
 
-    .step-list {
-      counter-reset: step;
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Calculation Steps */
+    .calc-steps {
       list-style: none;
-      padding-left: 0;
+      counter-reset: calc;
+      padding: 0;
+      margin: 1.25rem 0;
+      display: grid;
+      gap: 0.85rem;
     }
 
-    .step-list li {
-      counter-increment: step;
+    .calc-steps li {
+      counter-increment: calc;
       position: relative;
-      padding-left: 2.6rem;
-      margin-bottom: 1rem;
+      padding: 0.95rem 1.15rem 0.95rem 3.3rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      color: var(--ink-secondary);
     }
 
-    .step-list li::before {
-      content: counter(step);
+    .calc-steps li::before {
+      content: counter(calc);
       position: absolute;
-      left: 0;
-      top: 0.15rem;
-      width: 1.85rem;
-      height: 1.85rem;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
+      left: 1rem;
+      top: 1rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--aqua), var(--lime-deep));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
+    .result-box {
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: 16px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+      font-weight: 600;
+    }
+
     footer {
+      max-width: 1080px;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
       text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 1.5rem 1rem 3rem;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <h1>Persamaan Navier–Stokes</h1>
-    <p>Penjelasan komprehensif tentang hukum gerak fluida—dari bentuk matematis dan mekanika turbulensi hingga penjelasan ramah anak SMP lengkap dengan contoh dan perhitungan.</p>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <div class="topnav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Navier–Stokes Studio</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#pengantar">Pengantar</a></li>
+        <li><a href="#matematis">Matematis</a></li>
+        <li><a href="#rezim">Rezim Aliran</a></li>
+        <li><a href="#intuitif">Gaya &amp; Contoh</a></li>
+        <li><a href="#perhitungan">Perhitungan</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-card">
+      <div class="badge">Mekanika Fluida &amp; Matematika Terapan</div>
+      <h1>Persamaan Navier–Stokes</h1>
+      <p>Panduan lengkap mengenai hukum gerak fluida kental—mencakup formulasi matematis, transisi aliran laminar ke turbulen, analogi gaya pendorong dan hambatan, contoh nyata, hingga perhitungan debit aliran.</p>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- Bagian 1: Gambaran Umum -->
-    <article class="card">
-      <h2>1. Apa Itu Persamaan Navier–Stokes?</h2>
+  <main class="main">
+    <!-- 01. Pengantar -->
+    <section class="card" id="pengantar">
+      <span class="section-tag">01 · Gambaran Umum</span>
+      <h2>Apa Itu Persamaan Navier–Stokes?</h2>
       <p>
-        <strong>Persamaan Navier–Stokes</strong> (sering keliru ditulis <em>Navier-stock</em>) adalah sistem persamaan diferensial parsial non-linear yang mengatur gerak zat alir atau fluida kental (cairan dan gas). Secara fisis, persamaan ini merupakan penerapan <strong>Hukum Kedua Newton</strong> (<strong>F = m · a</strong>) pada elemen fluida kontinu dengan memperhitungkan gaya tekanan, gaya viskos (gesekan internal), dan gaya luar seperti gravitasi.
+        <strong>Persamaan Navier–Stokes</strong> (kerap keliru ditulis <em>Navier-stock</em>) adalah sistem persamaan diferensial parsial non-linear yang mengatur gerak zat alir atau fluida kental (cairan dan gas). Secara fisis, persamaan ini merupakan penerapan <strong>Hukum Kedua Newton</strong> (<strong>F = m · a</strong>) pada elemen fluida kontinu dengan memperhitungkan gaya tekanan, gaya viskos (gesekan internal), dan gaya luar seperti gravitasi.
       </p>
       <p>
         Dalam mekanika fluida, persamaan momentum Navier–Stokes selalu dipasangkan dengan persamaan <strong>kekekalan massa</strong> (persamaan kontinuitas) dan, bila suhu serta densitas berubah signifikan, persamaan <strong>kekekalan energi</strong> serta persamaan keadaan termodinamika.
       </p>
-    </article>
+    </section>
 
-    <!-- Bagian 2: Bentuk Matematis -->
-    <article class="card">
-      <h2>2. Bentuk Matematis dan Makna Tiap Suku</h2>
+    <!-- 02. Bentuk Matematis -->
+    <section class="card" id="matematis">
+      <span class="section-tag">02 · Formulasi Vektor</span>
+      <h2>Bentuk Matematis dan Makna Tiap Suku</h2>
       <p>
         Untuk fluida <strong>Newtonian inkompresibel</strong> (densitas <em>&rho;</em> konstan dan tegangan geser berbanding lurus dengan laju regangan), bentuk vektor persamaan Navier–Stokes adalah:
       </p>
-      <div class="formula-box">
+      <div class="math-panel">
         &rho; ( &part;<strong>u</strong>/&part;t + (<strong>u</strong> &middot; &nabla;)<strong>u</strong> ) = &minus;&nabla;p + &mu; &nabla;&sup2;<strong>u</strong> + <strong>f</strong>
       </div>
       <p>dengan syarat kekekalan massa (inkompresibel):</p>
-      <div class="formula-box">
+      <div class="math-panel">
         &nabla; &middot; <strong>u</strong> = 0
       </div>
 
-      <ul>
+      <ul class="term-list">
         <li><strong>&rho; (&part;<strong>u</strong>/&part;t) — Percepatan lokal:</strong> Perubahan kecepatan fluida <strong>u</strong> terhadap waktu <em>t</em> pada suatu titik ruang tertentu (aliran tunak vs. tidak tunak).</li>
         <li><strong>&rho; (<strong>u</strong> &middot; &nabla;)<strong>u</strong> — Percepatan konvektif / advektif:</strong> Perubahan kecepatan karena partikel fluida berpindah ke wilayah dengan medan kecepatan berbeda. Suku <strong>non-linear</strong> ini menjadi sumber utama kompleksitas dan perilaku <strong>turbulensi</strong>.</li>
         <li><strong>&minus;&nabla;p — Gradien tekanan:</strong> Gaya pendorong akibat perbedaan tekanan <em>p</em>; fluida cenderung mengalir dari tekanan tinggi ke tekanan rendah.</li>
         <li><strong>&mu; &nabla;&sup2;<strong>u</strong> — Gaya viskos / difusi momentum:</strong> Efek kekentalan dinamis <em>&mu;</em> yang meredam gradien kecepatan tajam dan mendisipasikan energi kinetik menjadi panas.</li>
         <li><strong><strong>f</strong> — Gaya tubuh / gaya luar per satuan volume:</strong> Gaya yang bekerja pada seluruh volume fluida, misalnya gravitasi <em>&rho;</em><strong>g</strong>, gaya elektromagnetik, atau gaya sentrifugal.</li>
       </ul>
-      <p>
+      <p style="margin-top: 1.1rem;">
         Untuk <strong>fluida kompresibel</strong> (seperti udara berkecepatan tinggi mendekati atau melebihi kecepatan suara), densitas <em>&rho;</em> bervariasi terhadap ruang dan waktu sehingga suku tekanan dan viskositas muncul dalam bentuk tensor tegangan yang lebih umum.
       </p>
-    </article>
+    </section>
 
-    <!-- Bagian 3: Laminar vs Turbulen & Bilangan Reynolds -->
-    <article class="card">
-      <h2>3. Aliran Laminar vs. Turbulen dan Bilangan Reynolds</h2>
+    <!-- 03. Aliran Laminar vs Turbulen & Bilangan Reynolds -->
+    <section class="card" id="rezim">
+      <span class="section-tag">03 · Rezim Aliran &amp; Bilangan Reynolds</span>
+      <h2>Aliran Laminar vs. Turbulen</h2>
       <p>
-        Diagram di bawah memperlihatkan dua rezim aliran yang lahir dari persamaan yang sama: <strong>aliran laminar</strong> (lapisan fluida bergerak teratur dan sejajar dengan sedikit pencampuran antarlapisan) dan <strong>aliran turbulen</strong> (muncul pusaran atau <em>eddies</em> beraneka ukuran, fluktuasi kecepatan dan tekanan yang tampak acak, serta pencampuran momentum yang kuat).
+        Visualisasi di bawah memperlihatkan dua rezim aliran yang lahir dari persamaan yang sama: <strong>aliran laminar</strong> (lapisan fluida bergerak teratur dan sejajar dengan sedikit pencampuran antarlapisan) dan <strong>aliran turbulen</strong> (muncul pusaran atau <em>eddies</em> beraneka ukuran, fluktuasi kecepatan dan tekanan yang tampak acak, serta pencampuran momentum yang kuat).
       </p>
 
-      <figure class="figure-box">
+      <div class="visual-box">
         <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRhhlfNizTooMzJohgfyesoXYhDJHjUb3W4zLtm-V_XruJEk5xE_N1BEpixc6R5XsIUnFVW5VD4DrnDhRw" alt="Diagram perbandingan aliran laminar dengan garis arus sejajar dan aliran turbulen dengan pusaran acak" />
-        <figcaption>Ilustrasi perbandingan aliran laminar (lapisan teratur) dan aliran turbulen (pusaran acak).</figcaption>
-      </figure>
+        <div class="visual-caption">Perbandingan aliran laminar (garis arus sejajar) dan aliran turbulen (pusaran acak).</div>
+      </div>
 
       <p>
         Perbandingan relatif antara gaya inersia dan gaya viskos dirangkum oleh <strong>Bilangan Reynolds</strong> (<strong>Re</strong>):
       </p>
-      <div class="formula-box">
+      <div class="math-panel">
         Re = (&rho; &middot; u &middot; L) / &mu; = (u &middot; L) / &nu;
       </div>
       <p>
         dengan <em>u</em> kecepatan karakteristik, <em>L</em> panjang karakteristik, dan <em>&nu; = &mu;/&rho;</em> viskositas kinematik.
       </p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Rezim / Penyederhanaan</th>
-            <th>Kondisi / Asumsi</th>
-            <th>Karakteristik &amp; Kegunaan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Aliran Laminar</strong></td>
-            <td>Re rendah (misalnya pada pipa kecil atau fluida sangat kental)</td>
-            <td>Aliran mulus dan dapat diprediksi secara analitik maupun numerik dengan ringan.</td>
-          </tr>
-          <tr>
-            <td><strong>Aliran Turbulen</strong></td>
-            <td>Re tinggi (misalnya aliran udara di sayap pesawat atau arus sungai besar)</td>
-            <td>Banyak skala pusaran; memerlukan resolusi tinggi atau pemodelan turbulensi pada simulasi.</td>
-          </tr>
-          <tr>
-            <td><strong>Aliran Stokes (Merayap)</strong></td>
-            <td>Re &lt;&lt; 1, inersia diabaikan</td>
-            <td>Menggambarkan gerak mikroskopis, sedimentasi partikel halus, atau aliran fluida sangat kental.</td>
-          </tr>
-          <tr>
-            <td><strong>Persamaan Euler</strong></td>
-            <td>Viskositas diabaikan (&mu; = 0)</td>
-            <td>Berguna untuk aliran inviskid di luar lapisan batas, seperti gelombang akustik atau aerodinamika awal.</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rezim / Penyederhanaan</th>
+              <th>Kondisi / Asumsi</th>
+              <th>Karakteristik &amp; Kegunaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Aliran Laminar</strong></td>
+              <td>Re rendah (misalnya pada saluran kecil atau fluida sangat kental)</td>
+              <td>Aliran mulus dan dapat diprediksi secara analitik maupun numerik dengan ringan.</td>
+            </tr>
+            <tr>
+              <td><strong>Aliran Turbulen</strong></td>
+              <td>Re tinggi (misalnya aliran udara di sayap pesawat atau arus sungai besar)</td>
+              <td>Banyak skala pusaran; memerlukan resolusi tinggi atau pemodelan turbulensi pada simulasi.</td>
+            </tr>
+            <tr>
+              <td><strong>Aliran Stokes (Merayap)</strong></td>
+              <td>Re &lt;&lt; 1, inersia diabaikan</td>
+              <td>Menggambarkan gerak mikroskopis, sedimentasi partikel halus, atau aliran fluida sangat kental.</td>
+            </tr>
+            <tr>
+              <td><strong>Persamaan Euler</strong></td>
+              <td>Viskositas diabaikan (&mu; = 0)</td>
+              <td>Berguna untuk aliran inviskid di luar lapisan batas, seperti gelombang akustik atau aerodinamika awal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h3>Aplikasi dan Masalah Milenium (Millennium Prize Problem)</h3>
       <p>
@@ -285,91 +578,121 @@
       <p>
         Di bidang matematika murni, <strong>eksistensi dan kehalusan solusi persamaan Navier–Stokes tiga dimensi</strong> merupakan salah satu dari tujuh <em>Millennium Prize Problems</em> yang ditetapkan Clay Mathematics Institute. Hingga kini, belum dibuktikan secara umum apakah untuk setiap kondisi awal mulus dalam ruang 3D selalu ada solusi mulus yang bertahan selamanya tanpa membentuk singularitas (<em>blow-up</em>).
       </p>
-    </article>
+    </section>
 
-    <!-- Bagian 4: Versi Anak SMP -->
-    <article class="card">
-      <h2>4. Penjelasan Ramah Anak SMP: "Resep Matematika" Gerak Fluida</h2>
+    <!-- 04. Gaya Utama & Contoh Konkret -->
+    <section class="card" id="intuitif">
+      <span class="section-tag">04 · Mekanika Intuitif &amp; Aplikasi Nyata</span>
+      <h2>Keseimbangan Gaya dan Contoh Konkret</h2>
       <p>
-        Bayangkan persamaan <strong>Navier–Stokes</strong> seperti <strong>&ldquo;resep matematika&rdquo; untuk menebak ke mana air atau angin akan bergerak</strong>. Kalau di pelajaran IPA SMP kamu pernah belajar rumus Newton <strong>F = m &times; a</strong> (Gaya = massa dikali percepatan), persamaan Navier–Stokes sebenarnya adalah rumus <strong>F = m &times; a</strong> yang dipakai untuk benda cair dan gas (fluida). Bedanya, mendorong kotak kayu itu mudah karena bentuknya kaku, sedangkan mendorong air atau angin lebih rumit karena bentuknya selalu berubah, mengalir, dan berputar-putar.
+        Persamaan Navier–Stokes dapat dipahami sebagai rumusan <strong>F = m &times; a</strong> untuk benda cair dan gas. Berbeda dari benda padat kaku, fluida terus berubah bentuk, mengalir, dan membentuk pusaran sehingga keseimbangan gaya di dalamnya sangat dinamis.
       </p>
 
-      <h3>Tiga "Pemeran Utama" yang Menggerakkan Air &amp; Angin</h3>
-      <ul>
-        <li><strong>Dorongan Tekanan (Si Pendorong):</strong> Air selalu terdorong dari tempat bertekanan tinggi ke tekanan rendah—seperti saat memencet botol saus atau menutup sebagian ujung selang air dengan jempol.</li>
-        <li><strong>Kekentalan / Viskositas (Si Pengerem):</strong> Ini adalah &ldquo;gesekan&rdquo; di dalam cairan. Air putih itu encer (gesekannya kecil, mengalir cepat), sedangkan madu atau kecap manis itu kental (gesekannya besar, mengalir pelan).</li>
-        <li><strong>Gaya Luar (Seperti Gravitasi):</strong> Tarikan bumi yang membuat air sungai mengalir dari gunung ke laut atau air hujan jatuh ke bawah.</li>
-      </ul>
-
-      <div class="callout">
-        <strong>Inti Persamaan Navier–Stokes:</strong><br />
-        Percepatan Fluida = Dorongan Tekanan &minus; Hambatan Kekentalan + Gaya Luar
+      <div class="grid-3">
+        <div class="mini-card">
+          <span class="chip">Pendorong</span>
+          <h4>Gradien Tekanan</h4>
+          <p>Fluida terdorong dari zona bertekanan tinggi ke tekanan rendah—seperti cairan yang menyemprot saat selang disempitkan di ujungnya.</p>
+        </div>
+        <div class="mini-card">
+          <span class="chip">Pengerem</span>
+          <h4>Kekentalan (Viskositas)</h4>
+          <p>Gesekan internal fluida. Cairan encer seperti air mengalir cepat, sedangkan cairan kental seperti madu bergerak lebih lambat.</p>
+        </div>
+        <div class="mini-card">
+          <span class="chip">Eksternal</span>
+          <h4>Gaya Luar</h4>
+          <p>Pengaruh gravitasi, gaya apung, atau medan magnet yang menarik fluida mengalir dari dataran tinggi ke rendah atau memicu konveksi.</p>
+        </div>
       </div>
 
-      <figure class="figure-box">
-        <svg viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="Ilustrasi pipa aliran laminar dengan profil kecepatan melengkung">
-          <rect x="0" y="0" width="640" height="210" fill="#ffffff" />
+      <div class="banner-quote">
+        Ringkasan keseimbangan fisis: Percepatan Fluida = Dorongan Tekanan &minus; Hambatan Kekentalan + Gaya Luar
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 680 220" width="680" height="220" role="img" aria-label="Ilustrasi profil kecepatan aliran laminar di dalam pipa">
+          <defs>
+            <linearGradient id="freshPipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00a896" />
+              <stop offset="100%" stop-color="#70e000" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="680" height="220" fill="#ffffff" rx="12" />
           <!-- Dinding Pipa -->
-          <rect x="70" y="35" width="500" height="14" fill="#334155" rx="3" />
-          <rect x="70" y="161" width="500" height="14" fill="#334155" rx="3" />
+          <rect x="75" y="34" width="530" height="14" rx="7" fill="#0b2229" />
+          <rect x="75" y="162" width="530" height="14" rx="7" fill="#0b2229" />
           <!-- Label Tekanan -->
-          <text x="120" y="24" font-size="13" font-weight="bold" fill="#0369a1" text-anchor="middle">Tekanan Tinggi (P1)</text>
-          <text x="520" y="24" font-size="13" font-weight="bold" fill="#0d9488" text-anchor="middle">Tekanan Rendah (P2)</text>
-          <!-- Panah Aliran -->
-          <line x1="160" y1="72" x2="250" y2="72" stroke="#0284c7" stroke-width="2.5" />
-          <polygon points="250,67 262,72 250,77" fill="#0284c7" />
+          <text x="135" y="22" font-size="13" font-weight="700" fill="#028090" text-anchor="middle">Tekanan Tinggi (P1)</text>
+          <text x="545" y="22" font-size="13" font-weight="700" fill="#2b9348" text-anchor="middle">Tekanan Rendah (P2)</text>
 
-          <line x1="160" y1="90" x2="330" y2="90" stroke="#0284c7" stroke-width="3" />
-          <polygon points="330,85 342,90 330,95" fill="#0284c7" />
+          <!-- Vektor Kecepatan -->
+          <line x1="165" y1="70" x2="265" y2="70" stroke="url(#freshPipeGrad)" stroke-width="3" />
+          <polygon points="265,65 278,70 265,75" fill="#00a896" />
 
-          <line x1="160" y1="105" x2="410" y2="105" stroke="#0284c7" stroke-width="3.5" />
-          <polygon points="410,99 424,105 410,111" fill="#0284c7" />
+          <line x1="165" y1="88" x2="355" y2="88" stroke="url(#freshPipeGrad)" stroke-width="3.5" />
+          <polygon points="355,82 369,88 355,94" fill="#00a896" />
 
-          <line x1="160" y1="120" x2="330" y2="120" stroke="#0284c7" stroke-width="3" />
-          <polygon points="330,115 342,120 330,125" fill="#0284c7" />
+          <line x1="165" y1="105" x2="435" y2="105" stroke="url(#freshPipeGrad)" stroke-width="4" />
+          <polygon points="435,99 450,105 435,111" fill="#2b9348" />
 
-          <line x1="160" y1="138" x2="250" y2="138" stroke="#0284c7" stroke-width="2.5" />
-          <polygon points="250,133 262,138 250,143" fill="#0284c7" />
+          <line x1="165" y1="122" x2="355" y2="122" stroke="url(#freshPipeGrad)" stroke-width="3.5" />
+          <polygon points="355,116 369,122 355,128" fill="#00a896" />
 
-          <text x="455" y="109" font-size="13" font-weight="bold" fill="#0f172a">Tengah paling cepat</text>
-          <text x="320" y="198" font-size="12" fill="#475569" text-anchor="middle">Di dekat dinding pipa, gesekan kekentalan membuat aliran lebih pelan.</text>
+          <line x1="165" y1="140" x2="265" y2="140" stroke="url(#freshPipeGrad)" stroke-width="3" />
+          <polygon points="265,135 278,140 265,145" fill="#00a896" />
+
+          <text x="472" y="110" font-size="13" font-weight="700" fill="#0b2229">Kecepatan maksimum di pusat</text>
+          <text x="340" y="202" font-size="12" fill="#64828a" text-anchor="middle">Gesekan viskos di dekat dinding memperlambat lapisan fluida yang bersentuhan dengan batas pipa.</text>
         </svg>
-        <figcaption>Ilustrasi aliran tenang dalam pipa: bagian tengah mengalir paling cepat karena gesekan terbesar terjadi dekat dinding pipa.</figcaption>
-      </figure>
+        <div class="visual-caption">Profil kecepatan parabolik pada aliran laminar di dalam saluran pipa.</div>
+      </div>
 
-      <h3>Contoh Konkret Sehari-hari</h3>
-      <ul>
-        <li><strong>Mengaduk Teh Manis:</strong> Saat sendok diangkat, putaran air pelan-pelan melambat lalu berhenti karena kekentalan air bergesekan dengan dinding gelas.</li>
-        <li><strong>Asap Dupa atau Obat Nyamuk:</strong> Awalnya asap naik lurus dan rapi (laminar), lalu makin ke atas meliuk-liuk dan pecah berantakan (turbulen).</li>
-        <li><strong>Desain Mobil Balap &amp; Pesawat:</strong> Insinyur memakai persamaan ini di komputer untuk melihat aliran udara di sekitar bodi mobil atau sayap pesawat.</li>
-      </ul>
-    </article>
+      <div class="grid-3">
+        <div class="mini-card">
+          <span class="chip">Contoh 01</span>
+          <h4>Putaran Cairan dalam Gelas</h4>
+          <p>Setelah pengadukan berhenti, rotasi cairan perlahan melambat dan berhenti akibat gesekan viskos dengan dinding wadah.</p>
+        </div>
+        <div class="mini-card">
+          <span class="chip">Contoh 02</span>
+          <h4>Plume Asap &amp; Transisi Aliran</h4>
+          <p>Asap sering naik lurus secara laminar pada awalnya, lalu kehilangan kestabilan dan pecah menjadi pola turbulen di ketinggian tertentu.</p>
+        </div>
+        <div class="mini-card">
+          <span class="chip">Contoh 03</span>
+          <h4>Aerodinamika Kendaraan</h4>
+          <p>Simulasi menyelesaikan persamaan ini untuk memetakan tekanan dan hambatan udara di sekitar bodi mobil maupun sayap pesawat.</p>
+        </div>
+      </div>
+    </section>
 
-    <!-- Bagian 5: Contoh Perhitungan Matematis -->
-    <article class="card">
-      <h2>5. Contoh Perhitungan Matematis Sederhana</h2>
+    <!-- 05. Perhitungan Matematis -->
+    <section class="card" id="perhitungan">
+      <span class="section-tag">05 · Studi Kasus Kuantitatif</span>
+      <h2>Contoh Perhitungan Matematis Sederhana</h2>
       <p>
-        Untuk aliran fluida yang tenang dan lurus di dalam pipa silinder, persamaan Navier–Stokes dapat disederhanakan menjadi <strong>Hukum Poiseuille</strong> untuk menghitung debit aliran (<em>Q</em>):
+        Untuk aliran laminar tunak di dalam pipa silinder lurus, persamaan Navier–Stokes mereduksi menjadi <strong>Hukum Poiseuille</strong> untuk menghitung laju aliran volumetrik atau debit (<em>Q</em>):
       </p>
-      <div class="formula-box">
+      <div class="math-panel">
         Q = (&pi; &middot; &Delta;P &middot; r<sup>4</sup>) / (8 &middot; &mu; &middot; L)
       </div>
 
       <p>
-        <strong>Soal:</strong> Sebuah pipa kecil memiliki jari-jari <em>r</em> = 0,01 m (1 cm) dan panjang <em>L</em> = 2 m. Kekentalan air <em>&mu;</em> = 0,001 Pa&middot;s, dan beda tekanan ujung pipa &Delta;P = 100 Pascal. Berapa debit air (<em>Q</em>) yang keluar setiap detik?
+        <strong>Kasus:</strong> Sebuah pipa silinder memiliki jari-jari <em>r</em> = 0,01 m (1 cm) dan panjang <em>L</em> = 2 m. Fluida memiliki viskositas dinamis <em>&mu;</em> = 0,001 Pa&middot;s dengan beda tekanan ujung pipa &Delta;P = 100 Pascal. Berapa debit aliran (<em>Q</em>) yang keluar setiap detik?
       </p>
 
-      <ol class="step-list">
+      <ol class="calc-steps">
         <li>
           <strong>Hitung pangkat empat jari-jari (r<sup>4</sup>):</strong><br />
           r<sup>4</sup> = (0,01)<sup>4</sup> = 0,00000001 = 10<sup>&minus;8</sup> m<sup>4</sup>.
         </li>
         <li>
-          <strong>Hitung pembilang (bagian atas) dengan &pi; &approx; 3,14:</strong><br />
+          <strong>Hitung pembilang dengan &pi; &approx; 3,14:</strong><br />
           &pi; &middot; &Delta;P &middot; r<sup>4</sup> = 3,14 &times; 100 &times; 10<sup>&minus;8</sup> = 3,14 &times; 10<sup>&minus;6</sup>.
         </li>
         <li>
-          <strong>Hitung penyebut (bagian bawah):</strong><br />
+          <strong>Hitung penyebut:</strong><br />
           8 &middot; &mu; &middot; L = 8 &times; 0,001 &times; 2 = 0,016.
         </li>
         <li>
@@ -378,14 +701,14 @@
         </li>
       </ol>
 
-      <div class="callout">
-        <strong>Hasil Akhir:</strong> Karena 1 m<sup>3</sup> = 1.000 liter, maka Q &approx; 0,000196 &times; 1.000 = <strong>0,196 liter/detik</strong> (sekitar 0,2 liter atau kurang lebih segelas air mineral kecil per detik).
+      <div class="result-box">
+        Hasil Akhir: Dengan konversi 1 m<sup>3</sup> = 1.000 liter, diperoleh Q &approx; 0,000196 &times; 1.000 = <strong>0,196 liter/detik</strong> (sekitar 0,2 liter per detik).
       </div>
-    </article>
+    </section>
   </main>
 
   <footer>
-    Artikel edukasi Persamaan Navier–Stokes — Mekanika Fluida &amp; Matematika Terapan.
+    Artikel Mekanika Fluida · Persamaan Navier–Stokes
   </footer>
 </body>
 </html>
