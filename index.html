@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>NVZE — Dashboard</title>
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #0b0b0b;
+      --bg-surface: #161616;
+      --bg-surface-hover: #21201f;
+      --border-hairline: #2a2927;
+      --border-hover: #474440;
+      --text-primary: #f5f4f0;
+      --text-muted: #938f89;
+      --text-dim: #5e5b56;
+      --accent-orange: #e8551d;
+      --accent-orange-hover: #f5622a;
+      --accent-ink: #0b0b0b;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* =====================================================================
+       AMBIENT CONCENTRIC ORBITAL RINGS & WARM COPPER GLOW (SVG BACKDROP)
+       ===================================================================== */
+    .visual-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orbital-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Fine matte grain overlay */
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* =====================================================================
+       MAIN VIEWPORT CONTAINER (PORTRAIT MOBILE LOCKED 100dvh)
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(14px, 2.4vh, 28px) clamp(18px, 4.5vw, 56px);
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    /* Top Minimal Header: Logo icon-512.png (2x Size) + Date */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-slot {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .logo-box {
+      width: clamp(72px, 10vh, 88px);
+      height: clamp(72px, 10vh, 88px);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .brand-slot:hover .logo-box {
+      border-color: var(--accent-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(232, 85, 29, 0.16);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-placeholder {
+      display: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .logo-box.is-missing img {
+      display: none;
+    }
+    .logo-box.is-missing .logo-placeholder {
+      display: block;
+    }
+
+    .top-date-pill {
+      font-size: clamp(0.74rem, 2.8vw, 0.85rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+      text-align: right;
+    }
+
+    /* Center-to-Bottom Asymmetric Hero Content */
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: clamp(12px, 2vh, 24px);
+      min-height: 0;
+      padding-bottom: clamp(6px, 1.2vh, 14px);
+    }
+
+    /* Left Block: Giant WIB Clock Display */
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .clock-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+    }
+
+    .clock-digits {
+      font-size: clamp(2.7rem, 13vw, 4.6rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.045em;
+    }
+
+    .clock-subline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: clamp(2px, 0.5vh, 6px);
+    }
+
+    .clock-label {
+      font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.035em;
+    }
+
+    .clock-zone {
+      font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+      font-weight: 500;
+      color: var(--accent-orange);
+      letter-spacing: -0.035em;
+    }
+
+    /* Right Block: Motto + Action Buttons (URLs hidden) */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.5vh, 18px);
+      width: 100%;
+    }
+
+    .motto-copy {
+      font-size: clamp(0.78rem, 3.1vw, 0.9rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .motto-copy strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .url-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(6px, 1vh, 10px);
+    }
+
+    .url-item:first-child {
+      grid-column: span 2;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      height: clamp(34px, 4.8vh, 42px);
+      padding: 0 13px;
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: clamp(0.76rem, 3vw, 0.84rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .action-btn .dot {
+      width: 4px;
+      height: 4px;
+      background-color: var(--text-primary);
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .action-btn span.label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .action-btn:hover,
+    .action-btn:focus-visible {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* Featured Burnt-Orange Primary Action Button */
+    .action-btn.is-accent {
+      background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .action-btn.is-accent .dot {
+      background-color: var(--accent-ink);
+    }
+
+    .action-btn.is-accent:hover,
+    .action-btn.is-accent:focus-visible {
+      background-color: var(--accent-orange-hover);
+      border-color: var(--accent-orange-hover);
+      color: var(--accent-ink);
+    }
+
+    /* Footer: Creation Date */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: clamp(6px, 1vh, 10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: -0.01em;
+    }
+
+    /* =====================================================================
+       LAPTOP / DESKTOP HORIZONTAL (LANDSCAPE) EDITORIAL HERO LAYOUT
+       ===================================================================== */
+    @media (min-width: 769px), (orientation: landscape) and (min-width: 640px) {
+      .app-shell {
+        padding: clamp(22px, 3.6vh, 40px) clamp(32px, 5vw, 72px);
+      }
+
+      .logo-box {
+        width: 88px;
+        height: 88px;
+        border-radius: 12px;
+      }
+
+      .top-date-pill {
+        font-size: 0.85rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: end;
+        gap: clamp(32px, 5vw, 80px);
+        padding-bottom: clamp(18px, 3vh, 34px);
+      }
+
+      .clock-digits {
+        font-size: clamp(4.2rem, 7.6vw, 7.4rem);
+      }
+
+      .clock-subline {
+        gap: 14px;
+        margin-top: 6px;
+      }
+
+      .clock-label,
+      .clock-zone {
+        font-size: clamp(2.1rem, 3.8vw, 3.7rem);
+      }
+
+      .hero-right {
+        max-width: 470px;
+        justify-self: end;
+        gap: 20px;
+      }
+
+      .motto-copy {
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .url-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .url-item:first-child {
+        grid-column: span 2;
+      }
+
+      .action-btn {
+        height: 38px;
+        padding: 0 14px;
+        font-size: 0.8rem;
+      }
+
+      .bottom-bar {
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BACKGROUND CONCENTRIC RINGS & BURNT ORANGE ATMOSPHERIC LIGHT -->
+  <div class="visual-stage" aria-hidden="true">
+    <svg class="orbital-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="amberGlow" cx="24%" cy="52%" r="34%">
+          <stop offset="0%" stop-color="#e8551d" stop-opacity="0.34" />
+          <stop offset="45%" stop-color="#b83b0e" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#0b0b0b" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="silverRim" x1="15%" y1="85%" x2="92%" y2="10%">
+          <stop offset="0%" stop-color="#171615" stop-opacity="0.1" />
+          <stop offset="42%" stop-color="#4e4b47" stop-opacity="0.55" />
+          <stop offset="76%" stop-color="#d8d3cc" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+        </linearGradient>
+
+        <linearGradient id="orangeRim" x1="25%" y1="65%" x2="96%" y2="48%">
+          <stop offset="0%" stop-color="#fff0e6" stop-opacity="0.95" />
+          <stop offset="18%" stop-color="#ff6d33" stop-opacity="0.95" />
+          <stop offset="55%" stop-color="#d94814" stop-opacity="0.78" />
+          <stop offset="85%" stop-color="#e8551d" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#3b1507" stop-opacity="0.2" />
+        </linearGradient>
+
+        <linearGradient id="ringBody" x1="20%" y1="20%" x2="85%" y2="85%">
+          <stop offset="0%" stop-color="#141312" />
+          <stop offset="55%" stop-color="#1c1a18" />
+          <stop offset="100%" stop-color="#0f0e0e" />
+        </linearGradient>
+
+        <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="24" />
+        </filter>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#amberGlow)" />
+      <ellipse cx="330" cy="470" rx="140" ry="85" fill="#e8551d" opacity="0.22" filter="url(#softBlur)" />
+
+      <g transform="translate(940, 620)">
+        <circle r="660" fill="none" stroke="url(#ringBody)" stroke-width="26" />
+        <circle r="673" fill="none" stroke="url(#silverRim)" stroke-width="2.2" opacity="0.85" />
+
+        <circle r="595" fill="none" stroke="url(#ringBody)" stroke-width="26" />
+        <circle r="608" fill="none" stroke="url(#silverRim)" stroke-width="2" opacity="0.72" />
+
+        <circle r="530" fill="none" stroke="url(#ringBody)" stroke-width="26" />
+        <circle r="543" fill="none" stroke="url(#orangeRim)" stroke-width="2.2" opacity="0.68" />
+
+        <circle r="465" fill="none" stroke="url(#ringBody)" stroke-width="26" />
+        <circle r="478" fill="none" stroke="url(#orangeRim)" stroke-width="2.5" opacity="0.82" />
+
+        <circle r="400" fill="none" stroke="url(#ringBody)" stroke-width="26" />
+        <circle r="413" fill="none" stroke="url(#orangeRim)" stroke-width="3.2" />
+      </g>
+
+      <circle cx="315" cy="412" r="7" fill="none" stroke="#8c867e" stroke-width="1" opacity="0.55" />
+      <circle cx="338" cy="492" r="9" fill="none" stroke="#8c867e" stroke-width="1" opacity="0.45" />
+    </svg>
+  </div>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <!-- FOREGROUND INTERFACE -->
+  <main class="app-shell">
+    <!-- TOP HEADER: LOGO SLOT (icon-512.png — 2x SIZE) & TODAY'S DATE -->
+    <header class="top-bar">
+      <div class="brand-slot" id="logoSlot" title="Logo (icon-512.png)">
+        <div class="logo-box" id="logoBox">
+          <img
+            id="logoImage"
+            src="icon-512.png"
+            alt="Logo"
+            onerror="document.getElementById('logoBox').classList.add('is-missing')"
+          />
+          <span class="logo-placeholder">LOGO<br>512</span>
+        </div>
+        <input type="file" id="logoPicker" accept="image/png,image/*" hidden />
+      </div>
+
+      <div class="top-date-pill" id="wibDate">Sabtu, 12 Desember 2026</div>
+    </header>
+
+    <!-- ASYMMETRIC BOTTOM-ANCHORED HERO -->
+    <section class="hero-grid" aria-label="Dashboard Utama">
+      <!-- LEFT: GIANT WIB CLOCK -->
+      <div class="hero-left">
+        <div class="clock-stack">
+          <time class="clock-digits" id="wibClock">00:00:00</time>
+          <div class="clock-subline">
+            <span class="clock-label">Waktu Indonesia</span>
+            <span class="clock-zone">Barat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: MOTTO & BUTTON DIRECTORY (URLs HIDDEN) -->
+      <div class="hero-right">
+        <p class="motto-copy">
+          <strong>zoom out - zoom in - acquisition</strong>
+        </p>
+
+        <nav aria-label="Navigasi Utama">
+          <ul class="url-grid">
+            <li class="url-item">
+              <a class="action-btn is-accent" href="https://nvze.github.io/dashboard/blog.html" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">arsip tulisan</span>
+              </a>
+            </li>
+            <li class="url-item">
+              <a class="action-btn" href="https://nsebook.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">book</span>
+              </a>
+            </li>
+            <li class="url-item">
+              <a class="action-btn" href="https://nsesystem.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">system</span>
+              </a>
+            </li>
+            <li class="url-item">
+              <a class="action-btn" href="https://nsemarket.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">market</span>
+              </a>
+            </li>
+            <li class="url-item">
+              <a class="action-btn" href="https://nsecatatan.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">catatan</span>
+              </a>
+            </li>
+            <li class="url-item">
+              <a class="action-btn" href="https://nxze.pages.dev" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">nxze</span>
+              </a>
+            </li>
+            <li class="url-item">
+              <a class="action-btn" href="https://nsevault.pages.dev" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="label">vault</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- FOOTER: CREATION DATE -->
+    <footer class="bottom-bar">
+      <span>the creation date - 12 Desember 2026</span>
+      <span>WIB · UTC+7</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const clockEl = document.getElementById('wibClock');
+      const dateEl = document.getElementById('wibDate');
+
+      const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      function updateWIB() {
+        const now = new Date();
+        clockEl.textContent = timeFormatter.format(now);
+        dateEl.textContent = dateFormatter.format(now);
+      }
+
+      updateWIB();
+      setInterval(updateWIB, 1000);
+
+      // Klik slot logo untuk memilih & pratinjau icon-512.png secara lokal
+      const logoSlot = document.getElementById('logoSlot');
+      const logoPicker = document.getElementById('logoPicker');
+      const logoImage = document.getElementById('logoImage');
+      const logoBox = document.getElementById('logoBox');
+
+      logoSlot.addEventListener('click', () => logoPicker.click());
+      logoPicker.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          logoImage.src = ev.target.result;
+          logoBox.classList.remove('is-missing');
+        };
+        reader.readAsDataURL(file);
+      });
+    })();
+  </script>
+</body>
+</html>
