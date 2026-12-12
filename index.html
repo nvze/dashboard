@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0b0b" />
-  <title>NVZE — Dashboard</title>
-  <link rel="icon" type="image/png" href="icon-512.png" />
+  <title>NZE — Dashboard</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -88,7 +88,7 @@
       margin: 0 auto;
     }
 
-    /* Top Minimal Header: Logo icon-512.png (2x Size) + Date */
+    /* Top Minimal Header: Logo icon-1024.png (1024x1024 px) + Date */
     .top-bar {
       display: flex;
       align-items: center;
@@ -105,6 +105,7 @@
     .logo-box {
       width: clamp(72px, 10vh, 88px);
       height: clamp(72px, 10vh, 88px);
+      aspect-ratio: 1 / 1;
       border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
@@ -131,12 +132,12 @@
 
     .logo-placeholder {
       display: none;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .logo-box.is-missing img {
@@ -448,13 +449,15 @@
 
   <!-- FOREGROUND INTERFACE -->
   <main class="app-shell">
-    <!-- TOP HEADER: LOGO SLOT (icon-1024.png — 2x SIZE) & TODAY'S DATE -->
+    <!-- TOP HEADER: LOGO SLOT (icon-1024.png — 1024x1024 px) & TODAY'S DATE -->
     <header class="top-bar">
-      <div class="brand-slot" id="logoSlot" title="Logo (icon-1024.png)">
+      <div class="brand-slot" id="logoSlot" title="Logo (icon-1024.png · 1024×1024 px)">
         <div class="logo-box" id="logoBox">
           <img
             id="logoImage"
             src="icon-1024.png"
+            width="1024"
+            height="1024"
             alt="Logo"
             onerror="document.getElementById('logoBox').classList.add('is-missing')"
           />
@@ -502,7 +505,7 @@
             <li class="url-item">
               <a class="action-btn" href="https://nsesystem.vercel.app" target="_blank" rel="noopener noreferrer">
                 <span class="dot" aria-hidden="true"></span>
-                <span class="label">system</span>
+                <span class="label">syatem</span>
               </a>
             </li>
             <li class="url-item">
@@ -536,7 +539,7 @@
 
     <!-- FOOTER: CREATION DATE -->
     <footer class="bottom-bar">
-      <span>the creation date - 12 Desember 2026</span>
+      <span>the creation date -12 Desember 2026</span>
       <span>WIB · UTC+7</span>
     </footer>
   </main>
@@ -571,7 +574,7 @@
       updateWIB();
       setInterval(updateWIB, 1000);
 
-      // Klik slot logo untuk memilih & pratinjau icon-512.png secara lokal
+      // Klik slot logo untuk memilih & pratinjau icon-1024.png secara lokal
       const logoSlot = document.getElementById('logoSlot');
       const logoPicker = document.getElementById('logoPicker');
       const logoImage = document.getElementById('logoImage');
