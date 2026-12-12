@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0b0b" />
-  <title>NZE — Dashboard</title>
-  <link rel="icon" type="image/png" sizes="1024x1024" href="icon-1024.png" />
+  <title>NVZE — Dashboard</title>
+  <link rel="icon" type="image/png" sizes="1024x1024" href="./Icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -45,9 +45,6 @@
       user-select: none;
     }
 
-    /* =====================================================================
-       AMBIENT CONCENTRIC ORBITAL RINGS & WARM COPPER GLOW (SVG BACKDROP)
-       ===================================================================== */
     .visual-stage {
       position: fixed;
       inset: 0;
@@ -63,7 +60,6 @@
       height: 100%;
     }
 
-    /* Fine matte grain overlay */
     .grain-layer {
       position: fixed;
       inset: 0;
@@ -73,9 +69,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* =====================================================================
-       MAIN VIEWPORT CONTAINER (PORTRAIT MOBILE LOCKED 100dvh)
-       ===================================================================== */
     .app-shell {
       position: relative;
       z-index: 2;
@@ -88,7 +81,6 @@
       margin: 0 auto;
     }
 
-    /* Top Minimal Header: Logo icon-1024.png (1024x1024 px) + Date */
     .top-bar {
       display: flex;
       align-items: center;
@@ -155,7 +147,6 @@
       text-align: right;
     }
 
-    /* Center-to-Bottom Asymmetric Hero Content */
     .hero-grid {
       display: flex;
       flex-direction: column;
@@ -165,7 +156,6 @@
       padding-bottom: clamp(6px, 1.2vh, 14px);
     }
 
-    /* Left Block: Giant WIB Clock Display */
     .hero-left {
       display: flex;
       flex-direction: column;
@@ -209,7 +199,6 @@
       letter-spacing: -0.035em;
     }
 
-    /* Right Block: Motto + Action Buttons (URLs hidden) */
     .hero-right {
       display: flex;
       flex-direction: column;
@@ -281,7 +270,6 @@
       outline: none;
     }
 
-    /* Featured Burnt-Orange Primary Action Button */
     .action-btn.is-accent {
       background-color: var(--accent-orange);
       border-color: var(--accent-orange);
@@ -300,7 +288,6 @@
       color: var(--accent-ink);
     }
 
-    /* Footer: Creation Date */
     .bottom-bar {
       display: flex;
       align-items: center;
@@ -312,9 +299,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* =====================================================================
-       LAPTOP / DESKTOP HORIZONTAL (LANDSCAPE) EDITORIAL HERO LAYOUT
-       ===================================================================== */
     @media (min-width: 769px), (orientation: landscape) and (min-width: 640px) {
       .app-shell {
         padding: clamp(22px, 3.6vh, 40px) clamp(32px, 5vw, 72px);
@@ -385,7 +369,6 @@
   </style>
 </head>
 <body>
-  <!-- BACKGROUND CONCENTRIC RINGS & BURNT ORANGE ATMOSPHERIC LIGHT -->
   <div class="visual-stage" aria-hidden="true">
     <svg class="orbital-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -447,19 +430,16 @@
   </div>
   <div class="grain-layer" aria-hidden="true"></div>
 
-  <!-- FOREGROUND INTERFACE -->
   <main class="app-shell">
-    <!-- TOP HEADER: LOGO SLOT (icon-1024.png — 1024x1024 px) & TODAY'S DATE -->
     <header class="top-bar">
-      <div class="brand-slot" id="logoSlot" title="Logo (icon-1024.png · 1024×1024 px)">
+      <div class="brand-slot" id="logoSlot" title="Logo (Icon-1024.png · 1024×1024 px)">
         <div class="logo-box" id="logoBox">
           <img
             id="logoImage"
-            src="icon-1024.png"
+            src="./Icon-1024.png"
             width="1024"
             height="1024"
             alt="Logo"
-            onerror="document.getElementById('logoBox').classList.add('is-missing')"
           />
           <span class="logo-placeholder">LOGO<br>1024</span>
         </div>
@@ -469,9 +449,7 @@
       <div class="top-date-pill" id="wibDate">Sabtu, 12 Desember 2026</div>
     </header>
 
-    <!-- ASYMMETRIC BOTTOM-ANCHORED HERO -->
     <section class="hero-grid" aria-label="Dashboard Utama">
-      <!-- LEFT: GIANT WIB CLOCK -->
       <div class="hero-left">
         <div class="clock-stack">
           <time class="clock-digits" id="wibClock">00:00:00</time>
@@ -482,7 +460,6 @@
         </div>
       </div>
 
-      <!-- RIGHT: MOTTO & BUTTON DIRECTORY (URLs HIDDEN) -->
       <div class="hero-right">
         <p class="motto-copy">
           <strong>zoom out - zoom in - acquisition</strong>
@@ -537,9 +514,8 @@
       </div>
     </section>
 
-    <!-- FOOTER: CREATION DATE -->
     <footer class="bottom-bar">
-      <span>the creation date -12 Desember 2026</span>
+      <span>the creation date - 12 Desember 2026</span>
       <span>WIB · UTC+7</span>
     </footer>
   </main>
@@ -574,11 +550,33 @@
       updateWIB();
       setInterval(updateWIB, 1000);
 
-      // Klik slot logo untuk memilih & pratinjau icon-1024.png secara lokal
+      // Pencocokan otomatis variasi huruf besar/kecil file logo
       const logoSlot = document.getElementById('logoSlot');
       const logoPicker = document.getElementById('logoPicker');
       const logoImage = document.getElementById('logoImage');
       const logoBox = document.getElementById('logoBox');
+
+      const logoCandidates = [
+        './Icon-1024.png',
+        './icon-1024.png',
+        './Icon-1024.PNG',
+        './icon-1024.PNG'
+      ];
+      let candidateIdx = 0;
+
+      function tryNextLogo() {
+        candidateIdx++;
+        if (candidateIdx < logoCandidates.length) {
+          logoImage.src = logoCandidates[candidateIdx];
+        } else {
+          logoBox.classList.add('is-missing');
+        }
+      }
+
+      logoImage.addEventListener('error', tryNextLogo);
+      if (logoImage.complete && logoImage.naturalWidth === 0) {
+        tryNextLogo();
+      }
 
       logoSlot.addEventListener('click', () => logoPicker.click());
       logoPicker.addEventListener('change', (e) => {
