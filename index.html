@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0b0b" />
   <title>NVZE — Dashboard</title>
-  <link rel="icon" type="image/png" sizes="1024x1024" href="./Icon-1024.png" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -89,54 +89,60 @@
     }
 
     .brand-slot {
-      display: inline-flex;
-      align-items: center;
+      display: inline-block;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .logo-box {
+      position: relative;
+      display: block;
       width: clamp(72px, 10vh, 88px);
       height: clamp(72px, 10vh, 88px);
-      aspect-ratio: 1 / 1;
       border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-      flex-shrink: 0;
     }
 
     .brand-slot:hover .logo-box {
       border-color: var(--accent-orange);
       transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(232, 85, 29, 0.16);
+      box-shadow: 0 10px 28px rgba(232, 85, 29, 0.22);
     }
 
     .logo-box img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
       display: block;
+      z-index: 2;
     }
 
     .logo-placeholder {
+      position: absolute;
+      inset: 0;
       display: none;
+      align-items: center;
+      justify-content: center;
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: var(--text-muted);
       text-align: center;
       line-height: 1.25;
+      z-index: 1;
     }
 
     .logo-box.is-missing img {
       display: none;
     }
     .logo-box.is-missing .logo-placeholder {
-      display: block;
+      display: flex;
     }
 
     .top-date-pill {
@@ -432,14 +438,12 @@
 
   <main class="app-shell">
     <header class="top-bar">
-      <div class="brand-slot" id="logoSlot" title="Logo (Icon-1024.png · 1024×1024 px)">
+      <div class="brand-slot" id="logoSlot" title="Logo NZE (icon-1024.png)">
         <div class="logo-box" id="logoBox">
           <img
             id="logoImage"
-            src="./Icon-1024.png"
-            width="1024"
-            height="1024"
-            alt="Logo"
+            src="icon-1024.png"
+            alt="Logo NZE"
           />
           <span class="logo-placeholder">LOGO<br>1024</span>
         </div>
@@ -515,7 +519,7 @@
     </section>
 
     <footer class="bottom-bar">
-      <span>the creation date - 12 Desember 2026</span>
+      <span>12 Desember 2026</span>
       <span>WIB · UTC+7</span>
     </footer>
   </main>
@@ -550,17 +554,16 @@
       updateWIB();
       setInterval(updateWIB, 1000);
 
-      // Pencocokan otomatis variasi huruf besar/kecil file logo
+      // Pencocokan jalur lokal maupun domain Vercel secara otomatis
       const logoSlot = document.getElementById('logoSlot');
       const logoPicker = document.getElementById('logoPicker');
       const logoImage = document.getElementById('logoImage');
       const logoBox = document.getElementById('logoBox');
 
       const logoCandidates = [
-        './Icon-1024.png',
-        './icon-1024.png',
-        './Icon-1024.PNG',
-        './icon-1024.PNG'
+        'icon-1024.png',
+        '/icon-1024.png',
+        'https://imnxx.vercel.app/icon-1024.png'
       ];
       let candidateIdx = 0;
 
