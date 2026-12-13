@@ -3,28 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#14100d" />
+  <meta name="theme-color" content="#090814" />
   <title>NZE — Dashboard</title>
   <link rel="icon" type="image/png" sizes="1024x1024" href="icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg-espresso: #130f0c;
-      --bg-roast: #1d1612;
-      --bg-card: rgba(28, 21, 16, 0.72);
-      --bg-card-hover: rgba(42, 31, 24, 0.86);
-      --border-subtle: rgba(244, 237, 226, 0.16);
-      --border-strong: rgba(244, 237, 226, 0.34);
-      --text-cream: #f6f1e7;
-      --text-warm: #d6c8b6;
-      --text-muted: #9e8f7e;
-      --accent-terracotta: #b55229;
-      --accent-terracotta-hover: #c85f33;
-      --accent-ink: #fbf7f0;
-      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --bg-obsidian: #090814;
+      --bg-surface: rgba(20, 19, 38, 0.72);
+      --bg-surface-hover: rgba(33, 31, 61, 0.92);
+      --border-hairline: rgba(148, 152, 255, 0.14);
+      --border-hover: rgba(165, 170, 255, 0.36);
+      --text-primary: #f6f7fb;
+      --text-muted: #9a9db8;
+      --text-dim: #5e617a;
+      --accent-iris: #686bf5;
+      --accent-iris-hover: #7c7fff;
+      --accent-glow: rgba(104, 107, 245, 0.34);
+      --accent-ink: #ffffff;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
@@ -37,85 +36,57 @@
 
     html, body {
       width: 100%;
-      min-height: 100dvh;
-      background-color: var(--bg-espresso);
-      color: var(--text-cream);
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       user-select: none;
-      overflow-x: hidden;
     }
 
-    /* Latar suasana hangat ala roastery & pour-over */
-    .ambient-stage {
+    .visual-stage {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background:
-        radial-gradient(ellipse 75% 55% at 72% 22%, rgba(214, 132, 68, 0.24) 0%, rgba(138, 74, 34, 0.08) 52%, transparent 78%),
-        radial-gradient(ellipse 65% 60% at 22% 85%, rgba(181, 82, 41, 0.18) 0%, rgba(46, 28, 18, 0.12) 55%, transparent 80%),
-        linear-gradient(165deg, #1b1410 0%, #130f0c 52%, #0e0b09 100%);
+      overflow: hidden;
     }
 
-    .ambient-pour {
-      position: fixed;
+    .orbital-svg {
+      position: absolute;
       inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.42;
-      background:
-        radial-gradient(circle at 68% 36%, rgba(235, 168, 102, 0.14), transparent 36%),
-        radial-gradient(circle at 52% 68%, rgba(181, 82, 41, 0.13), transparent 42%);
-      filter: blur(28px);
-    }
-
-    .vignette-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      background: radial-gradient(circle at center, transparent 45%, rgba(8, 6, 5, 0.68) 100%);
+      width: 100%;
+      height: 100%;
     }
 
     .grain-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 3;
-      opacity: 0.045;
+      z-index: 1;
+      opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .app-shell {
       position: relative;
-      z-index: 4;
+      z-index: 2;
       width: 100%;
-      min-height: 100dvh;
-      max-width: 1120px;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(14px, 2.4vh, 28px) clamp(18px, 4.5vw, 56px);
+      max-width: 1520px;
       margin: 0 auto;
-      padding: clamp(20px, 3.6vh, 40px) clamp(20px, 5vw, 56px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: clamp(24px, 4vh, 48px);
     }
 
-    /* Header editorial */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(246, 241, 231, 0.1);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
     }
 
     .brand-slot {
@@ -126,18 +97,21 @@
 
     .logo-box {
       position: relative;
-      width: 52px;
-      height: 52px;
-      border-radius: 6px;
-      background: rgba(34, 25, 19, 0.8);
-      border: 1px solid var(--border-subtle);
+      display: block;
+      width: clamp(72px, 10vh, 88px);
+      height: clamp(72px, 10vh, 88px);
+      border-radius: 12px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
       overflow: hidden;
-      transition: border-color 0.22s ease, transform 0.22s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .brand-slot:hover .logo-box {
-      border-color: var(--accent-terracotta);
-      transform: translateY(-1px);
+      border-color: var(--accent-iris-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px var(--accent-glow);
     }
 
     .logo-box img {
@@ -145,6 +119,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      max-width: none;
       object-fit: cover;
       display: block;
       z-index: 2;
@@ -156,123 +131,113 @@
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.25;
       z-index: 1;
     }
 
     .logo-box.is-missing img {
       display: none;
     }
-
     .logo-box.is-missing .logo-placeholder {
       display: flex;
     }
 
-    .eyebrow-meta {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-warm);
-      line-height: 1.45;
-    }
-
     .top-date-pill {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-warm);
+      font-size: clamp(0.74rem, 2.8vw, 0.85rem);
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
       text-align: right;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 19, 38, 0.55);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(8px);
     }
 
-    /* Bagian utama bergaya editorial */
-    .hero-editorial {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(26px, 4vh, 44px);
-      align-items: end;
-      margin: auto 0;
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: clamp(12px, 2vh, 24px);
+      min-height: 0;
+      padding-bottom: clamp(6px, 1.2vh, 14px);
     }
 
-    .kicker-line {
-      font-size: clamp(0.68rem, 1.5vw, 0.76rem);
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-warm);
-      margin-bottom: 10px;
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .clock-stack {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
     }
 
     .clock-digits {
-      font-family: var(--font-serif);
-      font-size: clamp(4.2rem, 15vw, 7.6rem);
-      font-weight: 400;
-      line-height: 0.94;
-      letter-spacing: -0.025em;
-      color: var(--text-cream);
+      font-size: clamp(2.7rem, 13vw, 4.6rem);
+      font-weight: 600;
+      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+      letter-spacing: -0.045em;
+      text-shadow: 0 0 40px rgba(104, 107, 245, 0.16);
     }
 
     .clock-subline {
       display: flex;
-      flex-wrap: wrap;
       align-items: baseline;
       gap: 10px;
-      margin-top: 8px;
-      font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 5.2vw, 3.1rem);
-      line-height: 1.05;
-      letter-spacing: -0.015em;
+      margin-top: clamp(2px, 0.5vh, 6px);
     }
 
     .clock-label {
-      color: var(--text-cream);
+      font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.035em;
     }
 
     .clock-zone {
-      font-style: italic;
-      color: #e69d6c;
+      font-size: clamp(1.4rem, 6.5vw, 2.4rem);
+      font-weight: 600;
+      color: #8b8eff;
+      letter-spacing: -0.035em;
     }
 
-    .editorial-side {
+    .hero-right {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      max-width: 500px;
+      gap: clamp(8px, 1.5vh, 18px);
+      width: 100%;
     }
 
     .motto-copy {
-      font-size: clamp(0.9rem, 1.6vw, 1rem);
-      line-height: 1.65;
-      color: var(--text-warm);
+      font-size: clamp(0.78rem, 3.1vw, 0.9rem);
+      line-height: 1.45;
+      color: var(--text-muted);
       font-weight: 400;
+      letter-spacing: -0.01em;
     }
 
     .motto-copy strong {
-      color: var(--text-cream);
+      color: var(--text-primary);
       font-weight: 500;
-      letter-spacing: 0.02em;
     }
 
-    /* Tombol bergaya seperti gambar referensi */
     .url-grid {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: clamp(6px, 1vh, 10px);
     }
 
     .url-item:first-child {
@@ -282,29 +247,29 @@
     .action-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
       width: 100%;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 2px;
-      background-color: rgba(24, 18, 14, 0.48);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-cream);
+      height: clamp(34px, 4.8vh, 42px);
+      padding: 0 13px;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
       text-decoration: none;
-      font-size: 0.72rem;
+      font-size: clamp(0.76rem, 3vw, 0.84rem);
       font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+      letter-spacing: -0.01em;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .action-btn .dot {
-      width: 4px;
-      height: 4px;
+      width: 5px;
+      height: 5px;
       border-radius: 999px;
-      background-color: #e69d6c;
+      background-color: #8b8eff;
       flex-shrink: 0;
+      transition: background-color 0.18s ease, transform 0.18s ease;
     }
 
     .action-btn span.label {
@@ -315,98 +280,215 @@
 
     .action-btn:hover,
     .action-btn:focus-visible {
-      background-color: var(--bg-card-hover);
-      border-color: var(--border-strong);
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-hover);
       transform: translateY(-1px);
       outline: none;
     }
 
+    .action-btn:hover .dot {
+      transform: scale(1.2);
+    }
+
     .action-btn.is-accent {
-      background-color: var(--accent-terracotta);
-      border-color: var(--accent-terracotta);
+      background: linear-gradient(180deg, #7477ff 0%, #5c5fe6 100%);
+      border-color: rgba(169, 173, 255, 0.45);
       color: var(--accent-ink);
       font-weight: 600;
+      box-shadow: 0 6px 24px rgba(104, 107, 245, 0.32);
     }
 
     .action-btn.is-accent .dot {
-      background-color: var(--accent-ink);
+      background-color: #ffffff;
     }
 
     .action-btn.is-accent:hover,
     .action-btn.is-accent:focus-visible {
-      background-color: var(--accent-terracotta-hover);
-      border-color: var(--accent-terracotta-hover);
+      background: linear-gradient(180deg, #8386ff 0%, #686bf5 100%);
+      border-color: rgba(205, 208, 255, 0.65);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 28px rgba(104, 107, 245, 0.45);
     }
 
     .bottom-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(246, 241, 231, 0.1);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      padding-top: clamp(6px, 1vh, 10px);
+      border-top: 1px solid rgba(148, 152, 255, 0.1);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: -0.01em;
     }
 
-    @media (min-width: 820px) {
-      .hero-editorial {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: clamp(32px, 5vw, 72px);
+    @media (min-width: 769px), (orientation: landscape) and (min-width: 640px) {
+      .app-shell {
+        padding: clamp(22px, 3.6vh, 40px) clamp(32px, 5vw, 72px);
       }
 
-      .editorial-side {
+      .logo-box {
+        width: 88px;
+        height: 88px;
+        border-radius: 12px;
+      }
+
+      .top-date-pill {
+        font-size: 0.85rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: end;
+        gap: clamp(32px, 5vw, 80px);
+        padding-bottom: clamp(18px, 3vh, 34px);
+      }
+
+      .clock-digits {
+        font-size: clamp(4.2rem, 7.6vw, 7.4rem);
+      }
+
+      .clock-subline {
+        gap: 14px;
+        margin-top: 6px;
+      }
+
+      .clock-label,
+      .clock-zone {
+        font-size: clamp(2.1rem, 3.8vw, 3.7rem);
+      }
+
+      .hero-right {
+        max-width: 470px;
         justify-self: end;
+        gap: 20px;
+      }
+
+      .motto-copy {
+        font-size: 0.88rem;
+        line-height: 1.55;
       }
 
       .url-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .url-item:first-child {
+        grid-column: span 2;
+      }
+
+      .action-btn {
+        height: 38px;
+        padding: 0 14px;
+        font-size: 0.8rem;
+      }
+
+      .bottom-bar {
+        font-size: 0.76rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-stage" aria-hidden="true"></div>
-  <div class="ambient-pour" aria-hidden="true"></div>
-  <div class="vignette-layer" aria-hidden="true"></div>
+  <div class="visual-stage" aria-hidden="true">
+    <svg class="orbital-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="indigoCenterGlow" cx="50%" cy="46%" r="48%">
+          <stop offset="0%" stop-color="#3a3d8f" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="#191836" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#090814" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="leftFacetGrad" x1="0%" y1="15%" x2="100%" y2="85%">
+          <stop offset="0%" stop-color="#15142b" stop-opacity="0.92" />
+          <stop offset="55%" stop-color="#2c2b63" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#686bf5" stop-opacity="0.24" />
+        </linearGradient>
+
+        <linearGradient id="rightFacetGrad" x1="100%" y1="10%" x2="0%" y2="90%">
+          <stop offset="0%" stop-color="#15142b" stop-opacity="0.92" />
+          <stop offset="55%" stop-color="#2c2b63" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#686bf5" stop-opacity="0.24" />
+        </linearGradient>
+
+        <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c7caff" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="#7c7fff" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#1d1c3d" stop-opacity="0.05" />
+        </linearGradient>
+
+        <pattern id="ribbedMesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#9aa0ff" stroke-width="1.2" stroke-opacity="0.16" />
+        </pattern>
+
+        <filter id="ambientBlur" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="36" />
+        </filter>
+      </defs>
+
+      <!-- Latar dasar gelap keunguan & cahaya tengah lembut -->
+      <rect width="1440" height="900" fill="#090814" />
+      <rect width="1440" height="900" fill="url(#indigoCenterGlow)" />
+
+      <!-- Aksentuasi cahaya sudut kiri & kanan seperti nuansa observability stack -->
+      <ellipse cx="90" cy="430" rx="180" ry="220" fill="#4f52d6" opacity="0.18" filter="url(#ambientBlur)" />
+      <ellipse cx="1360" cy="410" rx="180" ry="220" fill="#4f52d6" opacity="0.18" filter="url(#ambientBlur)" />
+
+      <!-- Panel geometris kiri -->
+      <g>
+        <polygon points="-40,150 250,415 -40,660" fill="url(#leftFacetGrad)" />
+        <polygon points="-40,150 250,415 -40,660" fill="url(#ribbedMesh)" />
+        <line x1="-40" y1="150" x2="250" y2="415" stroke="url(#rimHighlight)" stroke-width="1.6" />
+        <line x1="250" y1="415" x2="-40" y2="660" stroke="url(#rimHighlight)" stroke-width="1.4" opacity="0.7" />
+      </g>
+
+      <!-- Panel geometris kanan -->
+      <g>
+        <polygon points="1480,120 1190,390 1480,650" fill="url(#rightFacetGrad)" />
+        <polygon points="1480,120 1190,390 1480,650" fill="url(#ribbedMesh)" />
+        <line x1="1480" y1="120" x2="1190" y2="390" stroke="url(#rimHighlight)" stroke-width="1.6" />
+        <line x1="1190" y1="390" x2="1480" y2="650" stroke="url(#rimHighlight)" stroke-width="1.4" opacity="0.7" />
+      </g>
+
+      <!-- Garis orbit / grid halus di latar belakang -->
+      <circle cx="720" cy="450" r="360" fill="none" stroke="#8b8eff" stroke-width="1" opacity="0.07" />
+      <circle cx="720" cy="450" r="520" fill="none" stroke="#8b8eff" stroke-width="1" stroke-dasharray="4 8" opacity="0.06" />
+    </svg>
+  </div>
   <div class="grain-layer" aria-hidden="true"></div>
 
   <main class="app-shell">
     <header class="top-bar">
-      <div class="brand-group">
-        <div class="brand-slot" id="logoSlot" title="Klik untuk ganti logo (icon-1024.png)">
-          <div class="logo-box" id="logoBox">
-            <img id="logoImage" src="icon-1024.png" alt="Logo NZE" />
-            <span class="logo-placeholder">NZE</span>
-          </div>
-          <input type="file" id="logoPicker" accept="image/png,image/*" hidden />
+      <div class="brand-slot" id="logoSlot" title="Logo NZE (icon-1024.png)">
+        <div class="logo-box" id="logoBox">
+          <img
+            id="logoImage"
+            src="icon-1024.png"
+            alt="Logo NZE"
+          />
+          <span class="logo-placeholder">LOGO<br>1024</span>
         </div>
-        <div class="eyebrow-meta">
-          
-        </div>
+        <input type="file" id="logoPicker" accept="image/png,image/*" hidden />
       </div>
 
-      <div class="top-date-pill" id="wibDate">Minggu, 13 Desember 2026</div>
+      <div class="top-date-pill" id="wibDate">Sabtu, 12 Desember 2026</div>
     </header>
 
-    <section class="hero-editorial" aria-label="Dashboard Utama">
+    <section class="hero-grid" aria-label="Dashboard Utama">
       <div class="hero-left">
-        <p class="kicker-line">NZE WORKSPACE</p>
         <div class="clock-stack">
           <time class="clock-digits" id="wibClock">00:00:00</time>
           <div class="clock-subline">
             <span class="clock-label">Waktu Indonesia</span>
-            <span class="clock-zone">Barat.</span>
+            <span class="clock-zone">Barat</span>
           </div>
         </div>
       </div>
 
-      <div class="editorial-side">
+      <div class="hero-right">
         <p class="motto-copy">
-          <strong>Zoom out — zoom in — acquisition</strong> 
+          <strong>zoom out - zoom in - acquisition</strong>
         </p>
 
         <nav aria-label="Navigasi Utama">
@@ -419,31 +501,37 @@
             </li>
             <li class="url-item">
               <a class="action-btn" href="https://nsebook.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
                 <span class="label">book</span>
               </a>
             </li>
             <li class="url-item">
               <a class="action-btn" href="https://nsesystem.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
                 <span class="label">system</span>
               </a>
             </li>
             <li class="url-item">
               <a class="action-btn" href="https://nsemarket.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
                 <span class="label">market</span>
               </a>
             </li>
             <li class="url-item">
               <a class="action-btn" href="https://nsecatatan.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
                 <span class="label">catatan</span>
               </a>
             </li>
             <li class="url-item">
               <a class="action-btn" href="https://nxze.pages.dev" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
                 <span class="label">nxze</span>
               </a>
             </li>
             <li class="url-item">
               <a class="action-btn" href="https://nsevault.pages.dev" target="_blank" rel="noopener noreferrer">
+                <span class="dot" aria-hidden="true"></span>
                 <span class="label">vault</span>
               </a>
             </li>
@@ -453,7 +541,7 @@
     </section>
 
     <footer class="bottom-bar">
-      <span>the creation date — 12 desember 2026</span>
+      <span>the creation date - 12 Desember 2026</span>
       <span>WIB · UTC+7</span>
     </footer>
   </main>
@@ -488,6 +576,7 @@
       updateWIB();
       setInterval(updateWIB, 1000);
 
+      // Pencocokan jalur lokal maupun domain Vercel secara otomatis
       const logoSlot = document.getElementById('logoSlot');
       const logoPicker = document.getElementById('logoPicker');
       const logoImage = document.getElementById('logoImage');
